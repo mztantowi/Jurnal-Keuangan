@@ -1,0 +1,4783 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Jurnal Budgeting &amp; Keuangan Keluarga</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — HIGH-CONTRAST LIGHT & DARK FINTECH PALETTE
+       ===================================================================== */
+    :root {
+      --bg-canvas: #f0f4f8;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-input: #ffffff;
+      --bg-chip: #e2e8f0;
+      --bg-accent-soft: #d1fae5;
+      --bg-info-soft: #e0f2fe;
+      --bg-warn-soft: #fef3c7;
+      --bg-danger-soft: #ffe4e6;
+      --bg-suami-soft: #dbeafe;
+      --bg-istri-soft: #fce7f3;
+      --bg-bersama-soft: #ede9fe;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.24);
+
+      --brand-primary: #059669;
+      --brand-primary-hover: #047857;
+      --brand-secondary: #0284c7;
+      --brand-ink: #ffffff;
+
+      --accent-ink: #065f46;
+      --info-ink: #075985;
+      --warn-ink: #92400e;
+      --danger-ink: #be123c;
+      --suami-ink: #1e40af;
+      --istri-ink: #9d174d;
+      --bersama-ink: #5b21b6;
+
+      --hero-grad: linear-gradient(135deg, #064e3b 0%, #047857 52%, #0f766e 100%);
+      --ai-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #064e3b 100%);
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 10px 30px rgba(15, 23, 42, 0.16);
+
+      --r-2xl: 24px;
+      --r-xl: 18px;
+      --r-lg: 14px;
+      --r-md: 11px;
+      --r-sm: 8px;
+      --r-full: 9999px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #070b14;
+      --bg-surface: #101726;
+      --bg-elevated: #172033;
+      --bg-input: #0c1322;
+      --bg-chip: #1e293b;
+      --bg-accent-soft: rgba(16, 185, 129, 0.18);
+      --bg-info-soft: rgba(56, 189, 248, 0.16);
+      --bg-warn-soft: rgba(245, 158, 11, 0.20);
+      --bg-danger-soft: rgba(244, 63, 94, 0.20);
+      --bg-suami-soft: rgba(59, 130, 246, 0.22);
+      --bg-istri-soft: rgba(236, 72, 153, 0.22);
+      --bg-bersama-soft: rgba(139, 92, 246, 0.22);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border-subtle: rgba(248, 250, 252, 0.10);
+      --border-strong: rgba(248, 250, 252, 0.24);
+
+      --brand-primary: #10b981;
+      --brand-primary-hover: #34d399;
+      --brand-secondary: #38bdf8;
+      --brand-ink: #042f2e;
+
+      --accent-ink: #6ee7b7;
+      --info-ink: #7dd3fc;
+      --warn-ink: #fcd34d;
+      --danger-ink: #fda4af;
+      --suami-ink: #93c5fd;
+      --istri-ink: #f9a8d4;
+      --bersama-ink: #c4b5fd;
+
+      --hero-grad: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #115e59 100%);
+      --ai-grad: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #064e3b 100%);
+      --shadow-card: 0 8px 26px rgba(0, 0, 0, 0.45);
+      --shadow-float: 0 12px 34px rgba(0, 0, 0, 0.70);
+    }
+
+    /* =====================================================================
+       2. RESET, LAYOUT & TYPOGRAPHY
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: rgba(16, 185, 129, 0.18);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 14px 108px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding: 20px 24px 116px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    svg.ico {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       3. TOP HEADER & NOTIFICATION TOAST BAR
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 8px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--r-2xl);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--hero-grad);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .couple-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--r-full);
+      background: var(--bg-accent-soft);
+      color: var(--accent-ink);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-radius: var(--r-full);
+      padding: 8px 11px;
+      min-height: 38px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .icon-pill:active {
+      transform: scale(0.96);
+    }
+
+    .icon-pill.ai-pill {
+      background: var(--bg-info-soft);
+      color: var(--info-ink);
+      border-color: rgba(2, 132, 199, 0.34);
+    }
+
+    .toast-bar {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--r-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .toast-bar.ok {
+      background: var(--bg-accent-soft);
+      color: var(--accent-ink);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .toast-bar.warn {
+      background: var(--bg-warn-soft);
+      color: var(--warn-ink);
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    .toast-bar.err {
+      background: var(--bg-danger-soft);
+      color: var(--danger-ink);
+      border-color: rgba(244, 63, 94, 0.38);
+    }
+
+    /* =====================================================================
+       4. VIEWS, HERO FINTECH CARD, GRIDS & CARDS
+       ===================================================================== */
+    .view-section {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-card {
+      border-radius: var(--r-2xl);
+      background: var(--hero-grad);
+      color: #ffffff;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(6, 78, 59, 0.25);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--r-full);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-badge.deficit {
+      background: rgba(244, 63, 94, 0.88);
+    }
+
+    .hero-label {
+      margin: 10px 0 2px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+    }
+
+    .hero-balance {
+      margin: 0;
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .hero-balance {
+        font-size: 34px;
+      }
+    }
+
+    .hero-period-box {
+      min-width: 150px;
+    }
+
+    .hero-period-box label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 4px;
+    }
+
+    .hero-period-box select {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      font-weight: 700;
+      padding: 8px 10px;
+    }
+
+    .hero-period-box select option {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .hero-metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .hero-metric-item {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--r-lg);
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .hero-metric-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .hero-metric-val {
+      margin-top: 3px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .hero-metric-sub {
+      margin-top: 2px;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-2xl);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .card-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 740px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* =====================================================================
+       5. AI RECEIPT & SCREENSHOT SCANNER CARD
+       ===================================================================== */
+    .ai-scanner-card {
+      border-radius: var(--r-2xl);
+      background: var(--bg-surface);
+      border: 1.5px solid rgba(16, 185, 129, 0.38);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .ai-scanner-banner {
+      background: var(--ai-grad);
+      color: #ffffff;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ai-scanner-banner h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ai-scanner-banner p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .ai-body {
+      padding: 15px 16px;
+    }
+
+    .upload-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      padding: 18px 14px;
+      border-radius: var(--r-xl);
+      border: 2px dashed rgba(16, 185, 129, 0.45);
+      background: var(--bg-elevated);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .upload-dropzone:hover {
+      border-color: var(--brand-primary);
+      background: var(--bg-accent-soft);
+    }
+
+    .upload-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-accent-soft);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .sample-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-radius: var(--r-full);
+      padding: 7px 12px;
+      min-height: 36px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ai-status-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--r-lg);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .ai-status-box.loading {
+      background: var(--bg-info-soft);
+      color: var(--info-ink);
+      border-color: rgba(2, 132, 199, 0.35);
+    }
+
+    .ai-status-box.success {
+      background: var(--bg-accent-soft);
+      color: var(--accent-ink);
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+
+    .ai-status-box.warning {
+      background: var(--bg-warn-soft);
+      color: var(--warn-ink);
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    .ai-preview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--r-xl);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 640px) {
+      .ai-preview-grid {
+        grid-template-columns: 165px 1fr;
+        align-items: start;
+      }
+    }
+
+    .receipt-thumb {
+      width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      border-radius: var(--r-md);
+      background: #0f172a;
+      border: 1px solid var(--border-subtle);
+      display: block;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       6. FORMS, CONTROLS, OWNER SWITCH & BUTTONS
+       ===================================================================== */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 11px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.20);
+    }
+
+    .owner-switch-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--r-lg);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .owner-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: var(--r-md);
+      padding: 9px 8px;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .owner-btn.active-suami {
+      background: var(--bg-suami-soft);
+      color: var(--suami-ink);
+      box-shadow: 0 2px 8px rgba(30, 64, 175, 0.14);
+    }
+
+    .owner-btn.active-istri {
+      background: var(--bg-istri-soft);
+      color: var(--istri-ink);
+      box-shadow: 0 2px 8px rgba(157, 23, 77, 0.14);
+    }
+
+    .owner-btn.active-bersama {
+      background: var(--bg-bersama-soft);
+      color: var(--bersama-ink);
+      box-shadow: 0 2px 8px rgba(91, 33, 182, 0.14);
+    }
+
+    .filter-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border-radius: var(--r-full);
+      padding: 7px 13px;
+      min-height: 36px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--brand-primary);
+      color: var(--brand-ink);
+      border-color: transparent;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--r-md);
+      padding: 10px 15px;
+      min-height: 42px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-chip);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-danger {
+      background: var(--bg-danger-soft);
+      color: var(--danger-ink);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      min-height: 36px;
+      font-size: 12px;
+      border-radius: var(--r-sm);
+    }
+
+    /* =====================================================================
+       7. LIST CARDS, BADGES, PROGRESS BARS & PORTFOLIO OWNERSHIP BREAKDOWN
+       ===================================================================== */
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .item-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-xl);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--r-full);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--bg-accent-soft); color: var(--accent-ink); }
+    .badge-info { background: var(--bg-info-soft); color: var(--info-ink); }
+    .badge-warn { background: var(--bg-warn-soft); color: var(--warn-ink); }
+    .badge-danger { background: var(--bg-danger-soft); color: var(--danger-ink); }
+    .badge-suami { background: var(--bg-suami-soft); color: var(--suami-ink); }
+    .badge-istri { background: var(--bg-istri-soft); color: var(--istri-ink); }
+    .badge-bersama { background: var(--bg-bersama-soft); color: var(--bersama-ink); }
+
+    .attr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .attr-box {
+      padding: 6px 8px;
+      border-radius: var(--r-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      min-width: 0;
+    }
+
+    .attr-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .attr-val {
+      margin-top: 1px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: var(--r-full);
+      background: var(--bg-chip);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--r-full);
+      background: var(--brand-primary);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.warn { background: #f59e0b; }
+    .progress-fill.danger { background: #f43f5e; }
+
+    .split-track {
+      width: 100%;
+      height: 11px;
+      border-radius: var(--r-full);
+      background: var(--bg-chip);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .split-suami {
+      height: 100%;
+      background: #2563eb;
+      transition: width 0.25s ease;
+    }
+
+    .split-istri {
+      height: 100%;
+      background: #db2777;
+      transition: width 0.25s ease;
+    }
+
+    .split-bersama {
+      height: 100%;
+      background: #7c3aed;
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       8. UNIFORM BOTTOM NAVIGATION BAR (SINGLE CONSISTENT TAB STYLE)
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-float);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-scroll {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .bottom-nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .uniform-tab {
+      flex: 1 0 86px;
+      min-width: 86px;
+      max-width: 132px;
+      height: 54px;
+      padding: 6px 8px;
+      border: 1px solid transparent;
+      border-radius: var(--r-lg);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .uniform-tab svg.ico {
+      width: 17px;
+      height: 17px;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .uniform-tab-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .uniform-tab:hover {
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .uniform-tab:active {
+      transform: scale(0.97);
+    }
+
+    .uniform-tab.active {
+      background: var(--bg-accent-soft);
+      color: var(--accent-ink);
+      border-color: rgba(16, 185, 129, 0.42);
+      font-weight: 800;
+    }
+
+    .ai-inline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--r-xl);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- =====================================================================
+         TOP HEADER (STRICTLY "Jurnal Budgeting")
+         ===================================================================== -->
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-logo" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        </div>
+        <div style="min-width:0;">
+          <h1 id="headerBrandTitle" class="brand-title">Jurnal Budgeting</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" type="button" class="icon-pill" data-action="toggle-theme" aria-label="Ganti Tema">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="themeToggleText">Gelap</span>
+        </button>
+        <button type="button" class="icon-pill ai-pill" data-action="open-ai-tab">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+          <span id="headerAiBtnText">AI Identifikasi</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toastBar" class="toast-bar ok" role="status" aria-live="polite">
+      <span id="toastText">Siap digunakan.</span>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="close-toast">Tutup</button>
+    </div>
+
+    <!-- =====================================================================
+         TAB 1: DASHBOARD
+         ===================================================================== -->
+    <section id="view-dashboard" class="view-section">
+      <!-- Hero Saldo & Arus Kas -->
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <span id="heroCashflowBadge" class="hero-badge">ARUS KAS SURPLUS</span>
+            <p class="hero-label">Total Saldo Kas &amp; Rekening</p>
+            <h2 id="heroTotalBalance" class="hero-balance tabular">Rp 0</h2>
+          </div>
+          <div class="hero-period-box">
+            <label for="periodSelector">Periode Bulan</label>
+            <select id="periodSelector" data-control="period"></select>
+          </div>
+        </div>
+        <div id="heroMetricsGrid" class="hero-metrics"></div>
+      </div>
+
+      <!-- Perbandingan Pengeluaran Suami vs Istri vs Bersama -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Distribusi Pengeluaran Suami, Istri &amp; Bersama</h3>
+            <p class="card-desc">Pantau porsi transaksi keluar per pihak pada periode terpilih</p>
+          </div>
+          <span id="coupleShareBadge" class="badge badge-info">Suami • Istri • Bersama</span>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="split-track">
+            <div id="barSuamiShare" class="split-suami" style="width:34%;"></div>
+            <div id="barIstriShare" class="split-istri" style="width:33%;"></div>
+            <div id="barBersamaShare" class="split-bersama" style="width:33%;"></div>
+          </div>
+          <div class="grid-3" style="margin-top:10px;">
+            <div class="item-card" style="padding:10px 12px;">
+              <div class="item-top">
+                <span class="badge badge-suami">Suami</span>
+                <span id="suamiPctText" class="item-meta tabular">0%</span>
+              </div>
+              <div id="suamiTotalText" class="item-title tabular">Rp 0</div>
+            </div>
+            <div class="item-card" style="padding:10px 12px;">
+              <div class="item-top">
+                <span class="badge badge-istri">Istri</span>
+                <span id="istriPctText" class="item-meta tabular">0%</span>
+              </div>
+              <div id="istriTotalText" class="item-title tabular">Rp 0</div>
+            </div>
+            <div class="item-card" style="padding:10px 12px;">
+              <div class="item-top">
+                <span class="badge badge-bersama">Bersama</span>
+                <span id="bersamaPctText" class="item-meta tabular">0%</span>
+              </div>
+              <div id="bersamaTotalText" class="item-title tabular">Rp 0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Anggaran per Kategori & Ringkasan Rekening/Aset -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Anggaran per Kategori</h3>
+              <p class="card-desc">Realisasi belanja vs batas anggaran bulanan</p>
+            </div>
+          </div>
+          <div id="dashBudgetList" class="list-stack"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Ringkasan Rekening, Portofolio &amp; Dana</h3>
+              <p class="card-desc">Saldo kas, portofolio investasi &amp; sinking fund</p>
+            </div>
+          </div>
+          <div id="dashAssetSummary" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: JURNAL TRANSAKSI
+         ===================================================================== -->
+    <section id="view-jurnal" class="view-section hidden">
+      <div class="ai-inline-bar">
+        <div>
+          <strong style="font-size:13.5px; color:var(--text-primary);">Punya foto struk, bon, atau bukti transfer?</strong>
+          <div class="item-meta">Gunakan AI Identifikasi untuk membaca otomatis ke form transaksi.</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-action="open-ai-tab">✨ Buka AI Identifikasi</button>
+      </div>
+
+      <!-- Form Input Transaksi Jurnal -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="txFormHeading" class="card-title">Form Transaksi Jurnal</h2>
+            <p class="card-desc">Catat transaksi Suami, Istri, atau Bersama ke jurnal</p>
+          </div>
+          <span id="txEditingPill" class="badge badge-warn hidden">Sedang Mengedit</span>
+        </div>
+
+        <form id="txForm">
+          <input type="hidden" id="txEditId" value="" />
+
+          <div class="field">
+            <span class="field-label">Kepemilikan / Pihak Transaksi</span>
+            <div class="owner-switch-3">
+              <button type="button" id="ownerBtnSuami" class="owner-btn active-suami" data-action="set-owner" data-owner="Suami">
+                👨 Suami
+              </button>
+              <button type="button" id="ownerBtnIstri" class="owner-btn" data-action="set-owner" data-owner="Istri">
+                👩 Istri
+              </button>
+              <button type="button" id="ownerBtnBersama" class="owner-btn" data-action="set-owner" data-owner="Bersama">
+                👨‍👩‍👧 Bersama
+              </button>
+            </div>
+            <input type="hidden" id="txOwner" value="Suami" />
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="txDate" class="field-label">Tanggal</label>
+              <input id="txDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="txMonth" class="field-label">Bulan (Otomatis)</label>
+              <input id="txMonth" type="text" readonly />
+            </div>
+            <div class="field">
+              <label for="txType" class="field-label">Jenis Transaksi</label>
+              <select id="txType">
+                <option value="Pengeluaran">Pengeluaran</option>
+                <option value="Pemasukan">Pemasukan</option>
+                <option value="Transfer">Transfer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="txCategory" class="field-label">Kategori</label>
+              <select id="txCategory"></select>
+            </div>
+            <div class="field">
+              <label for="txSubCategory" class="field-label">Sub-Kategori</label>
+              <select id="txSubCategory"></select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="txAccount" class="field-label">Sumber Akun</label>
+              <select id="txAccount"></select>
+            </div>
+            <div id="txTargetWrap" class="field hidden">
+              <label for="txTargetAccount" class="field-label">Akun Tujuan (Transfer)</label>
+              <select id="txTargetAccount"></select>
+            </div>
+            <div class="field">
+              <label for="txAmount" class="field-label">Nominal Total (Rp)</label>
+              <input id="txAmount" type="text" inputmode="numeric" placeholder="Contoh: 145.000" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="txNotes" class="field-label">Catatan / Merchant &amp; Rincian</label>
+            <input id="txNotes" type="text" placeholder="Contoh: Belanja kebutuhan dapur / Perjalanan antar kota" />
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:15px;">
+            <button id="txSaveBtn" type="submit" class="btn btn-primary" style="flex:1; min-width:180px;">
+              💾 Simpan Transaksi
+            </button>
+            <button type="button" class="btn btn-secondary" data-action="reset-tx-form">
+              Reset Form
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Riwayat Transaksi Jurnal -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Riwayat Jurnal Transaksi</h3>
+            <p class="card-desc">Filter berdasarkan pihak (Suami, Istri, Bersama), jenis, atau kata kunci</p>
+          </div>
+          <span id="txCountPill" class="badge badge-ok">0 transaksi</span>
+        </div>
+
+        <div class="grid-3" style="margin-top:8px;">
+          <div class="field" style="margin-top:0;">
+            <label for="filterOwner" class="field-label">Filter Kepemilikan</label>
+            <select id="filterOwner" data-control="tx-filter">
+              <option value="ALL">Semua (Suami, Istri &amp; Bersama)</option>
+              <option value="Suami">Suami</option>
+              <option value="Istri">Istri</option>
+              <option value="Bersama">Bersama</option>
+            </select>
+          </div>
+          <div class="field" style="margin-top:0;">
+            <label for="filterType" class="field-label">Filter Jenis</label>
+            <select id="filterType" data-control="tx-filter">
+              <option value="ALL">Semua Jenis</option>
+              <option value="Pengeluaran">Pengeluaran</option>
+              <option value="Pemasukan">Pemasukan</option>
+              <option value="Transfer">Transfer</option>
+            </select>
+          </div>
+          <div class="field" style="margin-top:0;">
+            <label for="filterQuery" class="field-label">Cari Catatan / Kategori</label>
+            <input id="filterQuery" type="text" placeholder="Ketik nama aset, toko, catatan..." data-control="tx-search" />
+          </div>
+        </div>
+
+        <div id="txHistoryList" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: REKENING (KHUSUS SALDO REKENING & REKONSILIASI)
+         ===================================================================== -->
+    <section id="view-rekening" class="view-section hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Saldo Rekening &amp; Rekonsiliasi m-Banking</h2>
+            <p class="card-desc">Sesuaikan saldo catatan dengan saldo aktual rekening / e-Wallet</p>
+          </div>
+        </div>
+        <div id="accountCardsList" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: PORTOFOLIO INVESTASI (TAB TERSENDIRI)
+         ===================================================================== -->
+    <section id="view-portofolio" class="view-section hidden">
+      <div class="ai-inline-bar">
+        <div>
+          <strong style="font-size:13.5px; color:var(--text-primary);">Punya screenshot rekap portofolio investasi?</strong>
+          <div class="item-meta">AI Identifikasi dapat membaca rekap aset &amp; mengisi form investasi otomatis.</div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-action="open-ai-tab">✨ Scan Rekap Portofolio</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Portofolio Investasi (Suami • Istri • Bersama)</h2>
+            <p class="card-desc">Pembagian kepemilikan jelas per pihak beserta Instrumen, Platform, Modal, Nilai Pasar &amp; Gain/Loss</p>
+          </div>
+          <span id="invTotalPill" class="badge badge-ok tabular">Rp 0</span>
+        </div>
+
+        <div id="portfolioOwnershipSummary" class="grid-3" style="margin-top:12px;"></div>
+
+        <div class="filter-pill-row" role="tablist" aria-label="Filter Kepemilikan Portofolio">
+          <button type="button" class="filter-pill active" data-action="filter-portfolio" data-owner-filter="ALL">Semua Kepemilikan</button>
+          <button type="button" class="filter-pill" data-action="filter-portfolio" data-owner-filter="Suami">👨 Punya Suami</button>
+          <button type="button" class="filter-pill" data-action="filter-portfolio" data-owner-filter="Istri">👩 Punya Istri</button>
+          <button type="button" class="filter-pill" data-action="filter-portfolio" data-owner-filter="Bersama">👨‍👩‍👧 Punya Bersama</button>
+        </div>
+
+        <div id="investmentList" class="list-stack"></div>
+
+        <form id="investmentForm" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+          <div class="card-header">
+            <div>
+              <h3 id="invFormHeading" class="card-title">Tambah / Perbarui Posisi Investasi</h3>
+              <p class="card-desc">Tentukan kepemilikan (Suami, Istri, atau Bersama), instrumen, platform, dan nilai aset</p>
+            </div>
+            <span id="invEditingBadge" class="badge badge-warn hidden">Mode Edit</span>
+          </div>
+          <input type="hidden" id="invEditId" value="" />
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="invOwner" class="field-label">Kepemilikan Aset</label>
+              <select id="invOwner">
+                <option value="Suami">Punya Suami (Suami)</option>
+                <option value="Istri">Punya Istri (Istri)</option>
+                <option value="Bersama">Punya Bersama (Bersama)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="invInstrument" class="field-label">Instrumen</label>
+              <select id="invInstrument">
+                <option value="Reksadana">Reksadana</option>
+                <option value="Saham">Saham</option>
+                <option value="Emas">Emas</option>
+                <option value="Deposito/Obligasi">Deposito/Obligasi</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="invPlatform" class="field-label">Platform</label>
+              <select id="invPlatform">
+                <option value="Bibit">Bibit</option>
+                <option value="Stockbit">Stockbit</option>
+                <option value="IPOT">IPOT</option>
+                <option value="Emas/Pegadaian">Emas/Pegadaian</option>
+                <option value="Bank/Lainnya">Bank/Lainnya</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="invName" class="field-label">Nama Aset / Ticker</label>
+              <input id="invName" type="text" placeholder="Contoh: Sucorinvest Sharia Balanced Fund / BRPT / ADRO" required />
+            </div>
+            <div class="field">
+              <label for="invUnits" class="field-label">Jumlah Unit / Lot / Gram</label>
+              <input id="invUnits" type="text" inputmode="decimal" placeholder="Contoh: 1250" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="invPrice" class="field-label">Harga Terkini / NAB per Unit (Rp)</label>
+              <input id="invPrice" type="text" inputmode="numeric" placeholder="Contoh: 2680" required />
+            </div>
+            <div class="field">
+              <label for="invCapital" class="field-label">Nilai Modal / Pokok Disetor (Rp)</label>
+              <input id="invCapital" type="text" inputmode="numeric" placeholder="Contoh: 3000000" required />
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:13px;">
+            <button id="invSaveBtn" type="submit" class="btn btn-primary btn-sm">💾 Simpan Investasi</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="reset-inv-form">Reset Form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 5: SINKING FUND (TAB TERSENDIRI)
+         ===================================================================== -->
+    <section id="view-sinking" class="view-section hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Sinking Fund (Dana Cadangan)</h2>
+            <p class="card-desc">Kelola pos tabungan terencana seperti Pajak &amp; Servis Kendaraan atau kebutuhan keluarga</p>
+          </div>
+          <span id="sfTotalPill" class="badge badge-ok tabular">Rp 0</span>
+        </div>
+        <div id="sinkingList" class="list-stack"></div>
+
+        <form id="sinkingForm" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+          <h3 class="card-title">Tambah Pos Sinking Fund</h3>
+          <div class="field">
+            <label for="sfTitle" class="field-label">Nama Pos Sinking Fund</label>
+            <input id="sfTitle" type="text" placeholder="Contoh: Pajak & Servis Kendaraan" required />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sfTarget" class="field-label">Target Dana (Rp)</label>
+              <input id="sfTarget" type="text" inputmode="numeric" placeholder="3500000" required />
+            </div>
+            <div class="field">
+              <label for="sfSaved" class="field-label">Terkumpul Saat Ini (Rp)</label>
+              <input id="sfSaved" type="text" inputmode="numeric" placeholder="1500000" required />
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="btn btn-primary btn-sm">➕ Tambah Sinking Fund</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 6: HUTANG-PIUTANG (TAB TERSENDIRI)
+         ===================================================================== -->
+    <section id="view-hutang" class="view-section hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Hutang &amp; Piutang</h2>
+            <p class="card-desc">Pantau sisa hutang dan piutang secara terpisah dan terstruktur</p>
+          </div>
+          <span id="debtTotalPill" class="badge badge-warn tabular">Rp 0</span>
+        </div>
+        <div id="debtList" class="list-stack"></div>
+
+        <form id="debtForm" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+          <h3 class="card-title">Tambah Catatan Hutang / Piutang</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="debtKind" class="field-label">Jenis</label>
+              <select id="debtKind">
+                <option value="Hutang">Hutang</option>
+                <option value="Piutang">Piutang</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="debtParty" class="field-label">Pihak / Keterangan</label>
+              <input id="debtParty" type="text" placeholder="Contoh: Cicilan / Pinjaman" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="debtAmount" class="field-label">Sisa Nominal (Rp)</label>
+            <input id="debtAmount" type="text" inputmode="numeric" placeholder="1000000" required />
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="btn btn-primary btn-sm">➕ Simpan Catatan</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 7: AI IDENTIFIKASI BUKTI & REKAP (UNIFIED SMART AI ENGINE)
+         ===================================================================== -->
+    <section id="view-ai" class="view-section hidden">
+      <div class="ai-scanner-card">
+        <div class="ai-scanner-banner">
+          <div>
+            <h2>AI Identifikasi Bukti Transaksi &amp; Rekap Portofolio</h2>
+            <p>Upload foto struk, bon, bukti transfer/QRIS, atau screenshot rekap investasi — AI mendeteksi tujuan &amp; mengisi data otomatis</p>
+          </div>
+          <span class="badge badge-ok">Gemini Vision</span>
+        </div>
+
+        <div class="ai-body">
+          <label for="receiptFileInput" class="upload-dropzone">
+            <div class="upload-icon-circle" aria-hidden="true">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <strong style="font-size:14px; color:var(--text-primary);">Upload Foto / Screenshot Bukti atau Rekap Investasi</strong>
+            <span style="font-size:12px; color:var(--text-muted);">Otomatis mengklasifikasikan apakah gambar adalah Transaksi Jurnal atau Rekap Portofolio Investasi</span>
+          </label>
+          <input id="receiptFileInput" type="file" accept="image/*" class="hidden" />
+
+          <div style="margin-top:11px;">
+            <span class="field-label">Contoh uji cepat (Struk Transaksi &amp; Rekap Portofolio):</span>
+            <div class="sample-chips">
+              <button type="button" class="sample-chip" data-action="run-sample" data-sample="minimarket">
+                🛒 Bukti Struk Belanja (Jurnal)
+              </button>
+              <button type="button" class="sample-chip" data-action="run-sample" data-sample="qris_makan">
+                🍜 Bukti QRIS Kuliner (Jurnal)
+              </button>
+              <button type="button" class="sample-chip" data-action="run-sample" data-sample="porto_bibit">
+                📈 Screenshot Rekap Reksadana (Portofolio)
+              </button>
+              <button type="button" class="sample-chip" data-action="run-sample" data-sample="porto_saham">
+                📊 Screenshot Rekap Saham (Portofolio)
+              </button>
+            </div>
+          </div>
+
+          <div id="aiStatusBox" class="ai-status-box">
+            <strong>Status AI:</strong> Unggah gambar struk/bukti transaksi atau rekap portofolio investasi untuk diidentifikasi secara otomatis.
+          </div>
+
+          <div id="aiResultCard" class="ai-preview-grid hidden">
+            <img id="receiptThumbImg" class="receipt-thumb" alt="Pratinjau Dokumen yang Dipindai" />
+            <div>
+              <div class="item-top">
+                <strong style="font-size:13.5px; color:var(--text-primary);">Hasil Klasifikasi AI</strong>
+                <span id="aiConfidenceBadge" class="badge badge-ok">Teridentifikasi</span>
+              </div>
+              <p id="aiReasonText" class="item-meta" style="margin:5px 0 0; color:var(--text-secondary);"></p>
+              <div id="aiExtractedTags" class="tag-row"></div>
+              <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:10px;">
+                <button type="button" class="btn btn-primary btn-sm" data-action="apply-ai-to-target">✅ Terapkan ke Form Tujuan</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="reanalyze-image">🔄 Analisis Ulang</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="clear-receipt">Hapus Gambar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable AI Identification Fields (Adapts to Jurnal Transaksi OR Portofolio Investasi) -->
+          <div id="aiEditablePanel" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+            <div class="field">
+              <label for="aiTargetModule" class="field-label">Tujuan Modul Terdeteksi (Bisa Diubah Manual)</label>
+              <select id="aiTargetModule">
+                <option value="jurnal">Jurnal Transaksi (Struk / Bon / Transfer / QRIS)</option>
+                <option value="portofolio">Portofolio Investasi (Rekap Reksadana / Saham / Emas)</option>
+              </select>
+            </div>
+
+            <!-- Fields when target = jurnal -->
+            <div id="aiFieldsJurnal">
+              <div class="grid-3">
+                <div class="field">
+                  <label for="aiTxOwner" class="field-label">Pemilik</label>
+                  <select id="aiTxOwner">
+                    <option value="Suami">Suami</option>
+                    <option value="Istri">Istri</option>
+                    <option value="Bersama">Bersama</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="aiTxDate" class="field-label">Tanggal</label>
+                  <input id="aiTxDate" type="date" />
+                </div>
+                <div class="field">
+                  <label for="aiTxType" class="field-label">Jenis Transaksi</label>
+                  <select id="aiTxType">
+                    <option value="Pengeluaran">Pengeluaran</option>
+                    <option value="Pemasukan">Pemasukan</option>
+                    <option value="Transfer">Transfer</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="aiTxCategory" class="field-label">Kategori</label>
+                  <select id="aiTxCategory"></select>
+                </div>
+                <div class="field">
+                  <label for="aiTxSubCategory" class="field-label">Sub-Kategori</label>
+                  <select id="aiTxSubCategory"></select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="aiTxAccount" class="field-label">Sumber Akun</label>
+                  <select id="aiTxAccount"></select>
+                </div>
+                <div class="field">
+                  <label for="aiTxAmount" class="field-label">Nominal Total (Rp)</label>
+                  <input id="aiTxAmount" type="text" inputmode="numeric" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="aiTxNotes" class="field-label">Catatan / Merchant</label>
+                <input id="aiTxNotes" type="text" />
+              </div>
+            </div>
+
+            <!-- Fields when target = portofolio -->
+            <div id="aiFieldsPortofolio" class="hidden">
+              <div class="grid-3">
+                <div class="field">
+                  <label for="aiInvOwner" class="field-label">Kepemilikan Aset</label>
+                  <select id="aiInvOwner">
+                    <option value="Suami">Punya Suami (Suami)</option>
+                    <option value="Istri">Punya Istri (Istri)</option>
+                    <option value="Bersama">Punya Bersama (Bersama)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="aiInvInstrument" class="field-label">Instrumen</label>
+                  <select id="aiInvInstrument">
+                    <option value="Reksadana">Reksadana</option>
+                    <option value="Saham">Saham</option>
+                    <option value="Emas">Emas</option>
+                    <option value="Deposito/Obligasi">Deposito/Obligasi</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="aiInvPlatform" class="field-label">Platform</label>
+                  <select id="aiInvPlatform">
+                    <option value="Bibit">Bibit</option>
+                    <option value="Stockbit">Stockbit</option>
+                    <option value="IPOT">IPOT</option>
+                    <option value="Emas/Pegadaian">Emas/Pegadaian</option>
+                    <option value="Bank/Lainnya">Bank/Lainnya</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="aiInvName" class="field-label">Nama Aset / Ticker</label>
+                  <input id="aiInvName" type="text" />
+                </div>
+                <div class="field">
+                  <label for="aiInvUnits" class="field-label">Jumlah Unit / Lot / Gram</label>
+                  <input id="aiInvUnits" type="text" inputmode="decimal" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="aiInvPrice" class="field-label">Harga Terkini / NAB per Unit (Rp)</label>
+                  <input id="aiInvPrice" type="text" inputmode="numeric" />
+                </div>
+                <div class="field">
+                  <label for="aiInvCapital" class="field-label">Nilai Modal / Pokok (Rp)</label>
+                  <input id="aiInvCapital" type="text" inputmode="numeric" />
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+              <button type="button" class="btn btn-primary" data-action="save-ai-direct">💾 Simpan Langsung ke Tujuan</button>
+              <button type="button" class="btn btn-secondary" data-action="apply-ai-to-target">✏️ Isi &amp; Buka Form Tab Tujuan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 8: PENGATURAN & SYNC (LANGUAGE, CURRENCY, MASTER DATA & SYNC)
+         ===================================================================== -->
+    <section id="view-settings" class="view-section hidden">
+      <!-- Bahasa & Mata Uang Aplikasi -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="langCurrHeading" class="card-title">Bahasa &amp; Mata Uang Aplikasi</h2>
+            <p id="langCurrDesc" class="card-desc">Pilih bahasa antarmuka aplikasi dan mata uang tampilan beserta kurs konversi dari basis IDR.</p>
+          </div>
+          <span id="activeLangCurrBadge" class="badge badge-info">ID • IDR</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="appLanguageSelect" id="appLanguageLabel" class="field-label">Bahasa Aplikasi</label>
+            <select id="appLanguageSelect" data-control="app-language">
+              <option value="id">Bahasa Indonesia (id)</option>
+              <option value="en">English (en)</option>
+              <option value="ar">العربية (ar)</option>
+              <option value="zh">中文 (zh)</option>
+              <option value="ja">日本語 (ja)</option>
+              <option value="es">Español (es)</option>
+              <option value="fr">Français (fr)</option>
+              <option value="de">Deutsch (de)</option>
+              <option value="ko">한국어 (ko)</option>
+              <option value="pt">Português (pt)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="appCurrencySelect" id="appCurrencyLabel" class="field-label">Mata Uang (Currency)</label>
+            <select id="appCurrencySelect" data-control="app-currency">
+              <option value="IDR">IDR — Rupiah Indonesia (Rp)</option>
+              <option value="USD">USD — US Dollar ($)</option>
+              <option value="EUR">EUR — Euro (€)</option>
+              <option value="GBP">GBP — British Pound (£)</option>
+              <option value="JPY">JPY — Japanese Yen (¥)</option>
+              <option value="CNY">CNY — Chinese Yuan (¥)</option>
+              <option value="SGD">SGD — Singapore Dollar (S$)</option>
+              <option value="SAR">SAR — Saudi Riyal (﷼)</option>
+              <option value="AUD">AUD — Australian Dollar (A$)</option>
+              <option value="KRW">KRW — South Korean Won (₩)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:4px;">
+          <div class="field">
+            <label for="currencyRateInput" id="currencyRateLabel" class="field-label">Kurs Konversi (1 Unit Mata Uang = ... IDR)</label>
+            <input id="currencyRateInput" type="text" inputmode="decimal" placeholder="Contoh: 16000" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <span class="field-label" style="opacity:0; pointer-events:none;">Aksi</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="applyCurrencyRateBtn" class="btn btn-primary btn-sm" data-action="apply-currency-rate">Terapkan Kurs</button>
+              <button type="button" id="resetCurrencyRateBtn" class="btn btn-secondary btn-sm" data-action="reset-currency-rate">Kurs Bawaan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pengaturan Gemini AI Vision -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Pengaturan AI Identifikasi (Gemini Vision)</h2>
+            <p class="card-desc">Mengidentifikasi struk/bukti transaksi serta rekap portofolio investasi secara otomatis. Opsional isi API key kustom bila ingin memakai kuota sendiri.</p>
+          </div>
+          <span id="geminiKeyStatusBadge" class="badge badge-ok">Siap Dipakai</span>
+        </div>
+        <div class="field">
+          <label for="customGeminiKeyInput" class="field-label">Gemini API Key Kustom (Opsional)</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="customGeminiKeyInput" type="password" placeholder="Kosongkan untuk memakai akses AI bawaan..." style="flex:1; min-width:220px;" />
+            <button type="button" class="btn btn-primary btn-sm" data-action="save-gemini-key">Simpan Key</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="clear-gemini-key">Pakai Bawaan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kelola Master Data (Rekening, Sub-Kategori & Pagu Anggaran) -->
+      <div class="card">
+        <h2 class="card-title">Master Data Rekening, Sub-Kategori &amp; Pagu</h2>
+        <p class="card-desc">Tambah rekening/akun, sub-kategori transaksi, dan atur pagu anggaran bulanan</p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="newAccountInput" class="field-label">Tambah Rekening / Akun Baru</label>
+            <div style="display:flex; gap:8px;">
+              <input id="newAccountInput" type="text" placeholder="Contoh: Bank Jago / BCA" />
+              <button type="button" class="btn btn-primary btn-sm" data-action="add-account">Tambah</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="newSubCategoryInput" class="field-label">Tambah Sub-Kategori Pengeluaran</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <select id="targetCategorySelect" style="max-width:190px;"></select>
+              <input id="newSubCategoryInput" type="text" placeholder="Sub-kategori baru..." style="flex:1; min-width:140px;" />
+              <button type="button" class="btn btn-secondary btn-sm" data-action="add-subcategory">Tambah</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <span class="field-label">Batas Anggaran Bulanan per Kategori (Rp)</span>
+          <div id="masterBudgetInputs" class="list-stack"></div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-primary btn-sm" data-action="save-budgets">💾 Simpan Pagu Anggaran</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sinkronisasi, Antrean & Ekspor/Impor Data -->
+      <div class="card">
+        <h2 class="card-title">Sinkronisasi &amp; Ekspor / Impor Data</h2>
+        <p class="card-desc">Kirim antrean transaksi ke endpoint sinkronisasi atau ekspor/impor data dalam format CSV &amp; JSON.</p>
+
+        <div class="field">
+          <label for="webhookInput" class="field-label">URL Endpoint Sinkronisasi (Opsional)</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="webhookInput" type="text" placeholder="https://..." style="flex:1; min-width:220px;" />
+            <button type="button" class="btn btn-primary btn-sm" data-action="save-webhook">Simpan URL</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="copy-url">Salin URL</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="send-queue">Kirim Antrean (<span id="queueCountLbl">0</span>)</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+          <button type="button" class="btn btn-primary btn-sm" data-action="export-csv">📄 Ekspor CSV</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="export-json">⬇️ Ekspor JSON</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="trigger-import">⬆️ Impor Data</button>
+          <button type="button" class="btn btn-danger btn-sm" data-action="reset-all-data">♻️ Reset Data</button>
+        </div>
+        <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+
+      <!-- Panduan Ringkas Pasang di HP Android -->
+      <div class="card">
+        <h2 class="card-title">Panduan Pasang di HP Android</h2>
+        <p id="envGuideNote" class="card-desc" style="font-weight:700; color:var(--accent-ink);"></p>
+        <ol style="margin:10px 0 0; padding-left:18px; font-size:13px; color:var(--text-secondary);">
+          <li style="margin-bottom:6px;">Buka tautan aplikasi ini di <strong>Google Chrome Android</strong>.</li>
+          <li style="margin-bottom:6px;">Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas browser Chrome.</li>
+          <li style="margin-bottom:6px;">Pilih <strong>Tambahkan ke layar utama</strong> (<em>Add to Home screen</em>), lalu ketuk <strong>Tambahkan</strong>.</li>
+          <li>Ikon aplikasi akan tampil di layar depan HP untuk akses cepat.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       UNIFORM BOTTOM NAVIGATION (ALL TABS SHARE IDENTICAL STRUCTURE & STYLE)
+       ===================================================================== -->
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <div class="bottom-nav-scroll" role="tablist">
+      <button type="button" class="uniform-tab active" role="tab" aria-selected="true" data-nav="dashboard">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span class="uniform-tab-label" data-i18n-tab="dashboard">Dashboard</span>
+      </button>
+
+      <button type="button" class="uniform-tab" role="tab" aria-selected="false" data-nav="jurnal">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="uniform-tab-label" data-i18n-tab="jurnal">Jurnal</span>
+      </button>
+
+      <button type="button" class="uniform-tab" role="tab" aria-selected="false" data-nav="rekening">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span class="uniform-tab-label" data-i18n-tab="rekening">Rekening</span>
+      </button>
+
+      <button type="button" class="uniform-tab" role="tab" aria-selected="false" data-nav="portofolio">
+        <svg class="ico" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span class="uniform-tab-label" data-i18n-tab="portofolio">Portofolio</span>
+      </button>
+
+      <button type="button" class="uniform-tab" role="tab" aria-selected="false" data-nav="sinking">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+        <span class="uniform-tab-label" data-i18n-tab="sinking">Sinking Fund</span>
+      </button>
+
+      <button type="button" class="uniform-tab" role="tab" aria-selected="false" data-nav="hutang">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
+        <span class="uniform-tab-label" data-i18n-tab="hutang">Hutang-Piutang</span>
+      </button>
+
+      <button type="button" class="uniform-tab" role="tab" aria-selected="false" data-nav="ai">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+        <span class="uniform-tab-label" data-i18n-tab="ai">AI Identifikasi</span>
+      </button>
+
+      <button type="button" class="uniform-tab" role="tab" aria-selected="false" data-nav="settings">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="uniform-tab-label" data-i18n-tab="settings">Pengaturan</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. CONSTANTS, STORAGE KEYS, LANGUAGES & CURRENCIES
+         ===================================================================== */
+      var STORAGE_KEYS = {
+        DATA: "jbk_2027_state_v1",
+        THEME: "jbk_2027_theme_v1",
+        WEBHOOK: "jbk_2027_webhook_v1",
+        GEMINI_KEY: "jbk_2027_gemini_key_v1",
+        LANG: "jbk_2027_lang_v1",
+        CURRENCY: "jbk_2027_currency_v1",
+        RATES: "jbk_2027_rates_v1"
+      };
+
+      var DEFAULT_IDR_RATES = {
+        IDR: 1,
+        USD: 16000,
+        EUR: 17300,
+        GBP: 20300,
+        JPY: 106,
+        CNY: 2210,
+        SGD: 11900,
+        SAR: 4265,
+        AUD: 10500,
+        KRW: 11.6
+      };
+
+      var CURRENCY_META = {
+        IDR: { symbol: "Rp ", code: "IDR", decimals: 0 },
+        USD: { symbol: "$", code: "USD", decimals: 2 },
+        EUR: { symbol: "€", code: "EUR", decimals: 2 },
+        GBP: { symbol: "£", code: "GBP", decimals: 2 },
+        JPY: { symbol: "¥", code: "JPY", decimals: 0 },
+        CNY: { symbol: "¥", code: "CNY", decimals: 2 },
+        SGD: { symbol: "S$", code: "SGD", decimals: 2 },
+        SAR: { symbol: "﷼ ", code: "SAR", decimals: 2 },
+        AUD: { symbol: "A$", code: "AUD", decimals: 2 },
+        KRW: { symbol: "₩", code: "KRW", decimals: 0 }
+      };
+
+      var I18N = {
+        id: {
+          dir: "ltr",
+          brandTitle: "Jurnal Budgeting",
+          darkBtn: "Gelap",
+          lightBtn: "Terang",
+          aiBtn: "AI Identifikasi",
+          readyToast: "Siap digunakan.",
+          tabs: {
+            dashboard: "Dashboard",
+            jurnal: "Jurnal",
+            rekening: "Rekening",
+            portofolio: "Portofolio",
+            sinking: "Sinking Fund",
+            hutang: "Hutang-Piutang",
+            ai: "AI Identifikasi",
+            settings: "Pengaturan"
+          },
+          surplus: "ARUS KAS SURPLUS",
+          deficit: "ARUS KAS DEFISIT",
+          totalBalanceLbl: "Total Saldo Kas & Rekening",
+          periodLbl: "Periode Bulan",
+          incomeLbl: "Pemasukan",
+          expenseLbl: "Pengeluaran",
+          remBudgetLbl: "Sisa Anggaran",
+          cashflowLbl: "Selisih Arus Kas",
+          coupleHeading: "Distribusi Pengeluaran Suami, Istri & Bersama",
+          coupleDesc: "Pantau porsi transaksi keluar per pihak pada periode terpilih",
+          suami: "Suami",
+          istri: "Istri",
+          bersama: "Bersama",
+          ownSuami: "Punya Suami",
+          ownIstri: "Punya Istri",
+          ownBersama: "Punya Bersama",
+          budgetCatHeading: "Anggaran per Kategori",
+          budgetCatDesc: "Realisasi belanja vs batas anggaran bulanan",
+          assetSumHeading: "Ringkasan Rekening, Portofolio & Dana",
+          assetSumDesc: "Saldo kas, portofolio investasi & sinking fund",
+          langCurrHeading: "Bahasa & Mata Uang Aplikasi",
+          langCurrDesc: "Pilih bahasa antarmuka aplikasi dan mata uang tampilan beserta kurs konversi dari basis IDR.",
+          langLabel: "Bahasa Aplikasi",
+          currLabel: "Mata Uang (Currency)",
+          rateLabel: "Kurs Konversi (1 Unit Mata Uang = ... IDR)",
+          applyRateBtn: "Terapkan Kurs",
+          resetRateBtn: "Kurs Bawaan"
+        },
+        en: {
+          dir: "ltr",
+          brandTitle: "Jurnal Budgeting",
+          darkBtn: "Dark",
+          lightBtn: "Light",
+          aiBtn: "AI Identify",
+          readyToast: "Ready to use.",
+          tabs: {
+            dashboard: "Dashboard",
+            jurnal: "Journal",
+            rekening: "Accounts",
+            portofolio: "Portfolio",
+            sinking: "Sinking Fund",
+            hutang: "Debts-Loans",
+            ai: "AI Identify",
+            settings: "Settings"
+          },
+          surplus: "CASHFLOW SURPLUS",
+          deficit: "CASHFLOW DEFICIT",
+          totalBalanceLbl: "Total Cash & Account Balance",
+          periodLbl: "Month Period",
+          incomeLbl: "Income",
+          expenseLbl: "Expenses",
+          remBudgetLbl: "Remaining Budget",
+          cashflowLbl: "Net Cashflow",
+          coupleHeading: "Spending Split: Husband, Wife & Shared",
+          coupleDesc: "Track outgoing transactions by party in the selected period",
+          suami: "Husband",
+          istri: "Wife",
+          bersama: "Shared",
+          ownSuami: "Husband's",
+          ownIstri: "Wife's",
+          ownBersama: "Shared",
+          budgetCatHeading: "Budget by Category",
+          budgetCatDesc: "Actual spending vs monthly budget limit",
+          assetSumHeading: "Accounts, Portfolio & Funds Summary",
+          assetSumDesc: "Cash balance, investment portfolio & sinking funds",
+          langCurrHeading: "App Language & Currency",
+          langCurrDesc: "Choose interface language and display currency with conversion rate from IDR base.",
+          langLabel: "App Language",
+          currLabel: "Currency",
+          rateLabel: "Conversion Rate (1 Currency Unit = ... IDR)",
+          applyRateBtn: "Apply Rate",
+          resetRateBtn: "Default Rate"
+        },
+        ar: {
+          dir: "rtl",
+          brandTitle: "Jurnal Budgeting",
+          darkBtn: "داكن",
+          lightBtn: "فاتح",
+          aiBtn: "ذكاء اصطناعي",
+          readyToast: "جاهز للاستخدام.",
+          tabs: {
+            dashboard: "الرئيسية",
+            jurnal: "اليومية",
+            rekening: "الحسابات",
+            portofolio: "المحفظة",
+            sinking: "صندوق الادخار",
+            hutang: "الديون",
+            ai: "تحليل AI",
+            settings: "الإعدادات"
+          },
+          surplus: "فائض التدفق النقدي",
+          deficit: "عجز التدفق النقدي",
+          totalBalanceLbl: "إجمالي الرصيد النقدي والحسابات",
+          periodLbl: "الشهر",
+          incomeLbl: "الدخل",
+          expenseLbl: "المصروفات",
+          remBudgetLbl: "الميزانية المتبقية",
+          cashflowLbl: "صافي التدفق",
+          coupleHeading: "توزيع المصروفات: الزوج، الزوجة والمشترك",
+          coupleDesc: "متابعة المصروفات حسب الطرف خلال الفترة المحددة",
+          suami: "الزوج",
+          istri: "الزوجة",
+          bersama: "مشترك",
+          ownSuami: "للزوج",
+          ownIstri: "للزوجة",
+          ownBersama: "مشترك",
+          budgetCatHeading: "الميزانية حسب الفئة",
+          budgetCatDesc: "الإنفاق الفعلي مقابل الحد الشهري",
+          assetSumHeading: "ملخص الحسابات والمحفظة والصناديق",
+          assetSumDesc: "الأرصدة النقدية والمحفظة الاستثمارية وصناديق الادخار",
+          langCurrHeading: "لغة التطبيق والعملة",
+          langCurrDesc: "اختر لغة الواجهة وعملة العرض وسعر الصرف مقابل الروبية الإندونيسية.",
+          langLabel: "لغة التطبيق",
+          currLabel: "العملة",
+          rateLabel: "سعر التحويل (١ وحدة عملة = ... IDR)",
+          applyRateBtn: "تطبيق السعر",
+          resetRateBtn: "السعر الافتراضي"
+        },
+        zh: {
+          dir: "ltr",
+          brandTitle: "Jurnal Budgeting",
+          darkBtn: "深色",
+          lightBtn: "浅色",
+          aiBtn: "AI 识别",
+          readyToast: "已准备就绪。",
+          tabs: {
+            dashboard: "仪表盘",
+            jurnal: "记账",
+            rekening: "账户",
+            portofolio: "投资组合",
+            sinking: "储备金",
+            hutang: "借贷往来",
+            ai: "AI 识别",
+            settings: "设置"
+          },
+          surplus: "现金流盈余",
+          deficit: "现金流赤字",
+          totalBalanceLbl: "现金与账户总余额",
+          periodLbl: "月份",
+          incomeLbl: "收入",
+          expenseLbl: "支出",
+          remBudgetLbl: "剩余预算",
+          cashflowLbl: "净现金流",
+          coupleHeading: "丈夫、妻子与共同支出分布",
+          coupleDesc: "查看所选周期内各方的支出占比",
+          suami: "丈夫",
+          istri: "妻子",
+          bersama: "共同",
+          ownSuami: "丈夫名下",
+          ownIstri: "妻子名下",
+          ownBersama: "共同持有",
+          budgetCatHeading: "分类预算进度",
+          budgetCatDesc: "实际支出对比月度预算上限",
+          assetSumHeading: "账户、投资与储备金概览",
+          assetSumDesc: "账户余额、投资组合与储备基金",
+          langCurrHeading: "应用语言与货币",
+          langCurrDesc: "切换界面语言与显示货币，并设置相对 IDR 的汇率。",
+          langLabel: "应用语言",
+          currLabel: "货币",
+          rateLabel: "汇率（1 单位货币 = ... IDR）",
+          applyRateBtn: "应用汇率",
+          resetRateBtn: "默认汇率"
+        },
+        ja: {
+          dir: "ltr",
+          brandTitle: "Jurnal Budgeting",
+          darkBtn: "ダーク",
+          lightBtn: "ライト",
+          aiBtn: "AI 読取",
+          readyToast: "準備完了。",
+          tabs: {
+            dashboard: "ダッシュボード",
+            jurnal: "家計簿",
+            rekening: "口座",
+            portofolio: "ポートフォリオ",
+            sinking: "積立目標",
+            hutang: "貸借管理",
+            ai: "AI 読取",
+            settings: "設定"
+          },
+          surplus: "キャッシュフロー黒字",
+          deficit: "キャッシュフロー赤字",
+          totalBalanceLbl: "現金・口座残高合計",
+          periodLbl: "対象月",
+          incomeLbl: "収入",
+          expenseLbl: "支出",
+          remBudgetLbl: "残予算",
+          cashflowLbl: "収支差額",
+          coupleHeading: "夫・妻・共有の支出内訳",
+          coupleDesc: "選択した期間の支出割合を確認",
+          suami: "夫",
+          istri: "妻",
+          bersama: "共有",
+          ownSuami: "夫の資産",
+          ownIstri: "妻の資産",
+          ownBersama: "共有資産",
+          budgetCatHeading: "カテゴリ別予算",
+          budgetCatDesc: "実績支出と月間予算の比較",
+          assetSumHeading: "口座・投資・積立サマリー",
+          assetSumDesc: "口座残高、投資ポートフォリオ、積立資金",
+          langCurrHeading: "言語と通貨設定",
+          langCurrDesc: "表示言語と通貨、および IDR 基準の為替レートを設定します。",
+          langLabel: "表示言語",
+          currLabel: "通貨",
+          rateLabel: "換算レート（1通貨単位 = ... IDR）",
+          applyRateBtn: "レート適用",
+          resetRateBtn: "初期レート"
+        },
+        es: {
+          dir: "ltr",
+          brandTitle: "Jurnal Budgeting",
+          darkBtn: "Oscuro",
+          lightBtn: "Claro",
+          aiBtn: "IA Reconocer",
+          readyToast: "Listo para usar.",
+          tabs: {
+            dashboard: "Panel",
+            jurnal: "Diario",
+            rekening: "Cuentas",
+            portofolio: "Portafolio",
+            sinking: "Fondos Meta",
+            hutang: "Deudas",
+            ai: "IA Reconocer",
+            settings: "Ajustes"
+          },
+          surplus: "SUPERÁVIT DE FLUJO",
+          deficit: "DÉFICIT DE FLUJO",
+          totalBalanceLbl: "Saldo Total de Caja y Cuentas",
+          periodLbl: "Mes",
+          incomeLbl: "Ingresos",
+          expenseLbl: "Gastos",
+          remBudgetLbl: "Presupuesto Restante",
+          cashflowLbl: "Flujo Neto",
+          coupleHeading: "Gastos de Esposo, Esposa y Compartidos",
+          coupleDesc: "Revisa la proporción de gastos en el período seleccionado",
+          suami: "Esposo",
+          istri: "Esposa",
+          bersama: "Compartido",
+          ownSuami: "Del Esposo",
+          ownIstri: "De la Esposa",
+          ownBersama: "Compartido",
+          budgetCatHeading: "Presupuesto por Categoría",
+          budgetCatDesc: "Gasto real frente al límite mensual",
+          assetSumHeading: "Resumen de Cuentas, Portafolio y Fondos",
+          assetSumDesc: "Saldos, inversiones y fondos reservados",
+          langCurrHeading: "Idioma y Moneda",
+          langCurrDesc: "Selecciona el idioma de la app y la moneda con tasa desde IDR.",
+          langLabel: "Idioma de la App",
+          currLabel: "Moneda",
+          rateLabel: "Tasa de Cambio (1 Unidad = ... IDR)",
+          applyRateBtn: "Aplicar Tasa",
+          resetRateBtn: "Tasa Inicial"
+        },
+        fr: {
+          dir: "ltr",
+          brandTitle: "Jurnal Budgeting",
+          darkBtn: "Sombre",
+          lightBtn: "Clair",
+          aiBtn: "IA Détection",
+          readyToast: "Prêt à l'emploi.",
+          tabs: {
+            dashboard: "Tableau",
+            jurnal: "Journal",
+            rekening: "Comptes",
+            portofolio: "Portefeuille",
+            sinking: "Épargne Cible",
+            hutang: "Dettes",
+            ai: "IA Détection",
+            settings: "Paramètres"
+          },
+          surplus: "EXCÉDENT TRÉSORERIE",
+          deficit: "DÉFICIT TRÉSORERIE",
+          totalBalanceLbl: "Solde Total Trésorerie & Comptes",
+          periodLbl: "Mois",
+          incomeLbl: "Revenus",
+          expenseLbl: "Dépenses",
+          remBudgetLbl: "Budget Restant",
+          cashflowLbl: "Flux Net",
+          coupleHeading: "Répartition Époux, Épouse & Commun",
+          coupleDesc: "Suivez les dépenses par partie sur la période sélectionnée",
+          suami: "Époux",
+          istri: "Épouse",
+          bersama: "Commun",
+          ownSuami: "Époux",
+          ownIstri: "Épouse",
+          ownBersama: "Commun",
+          budgetCatHeading: "Budget par Catégorie",
+          budgetCatDesc: "Dépenses réelles vs plafond mensuel",
+          assetSumHeading: "Résumé Comptes, Portefeuille & Fonds",
+          assetSumDesc: "Soldes, portefeuille d'investissement et épargne",
+          langCurrHeading: "Langue & Devise",
+          langCurrDesc: "Choisissez la langue et la devise avec taux de conversion depuis l'IDR.",
+          langLabel: "Langue de l'App",
+          currLabel: "Devise",
+          rateLabel: "Taux de Change (1 Unité = ... IDR)",
+          applyRateBtn: "Appliquer",
+          resetRateBtn: "Taux Défaut"
+        },
+        de: {
+          dir: "ltr",
+          brandTitle: "Jurnal Budgeting",
+          darkBtn: "Dunkel",
+          lightBtn: "Hell",
+          aiBtn: "KI Erkennung",
+          readyToast: "Bereit.",
+          tabs: {
+            dashboard: "Übersicht",
+            jurnal: "Journal",
+            rekening: "Konten",
+            portofolio: "Portfolio",
+            sinking: "Rücklagen",
+            hutang: "Schulden",
+            ai: "KI Erkennung",
+            settings: "Einstellungen"
+          },
+          surplus: "CASHFLOW-ÜBERSCHUSS",
+          deficit: "CASHFLOW-DEFIZIT",
+          totalBalanceLbl: "Gesamtsaldo Kasse & Konten",
+          periodLbl: "Monat",
+          incomeLbl: "Einnahmen",
+          expenseLbl: "Ausgaben",
+          remBudgetLbl: "Restbudget",
+          cashflowLbl: "Netto-Cashflow",
+          coupleHeading: "Ausgaben: Mann, Frau & Gemeinsam",
+          coupleDesc: "Ausgabenanteile im gewählten Zeitraum verfolgen",
+          suami: "Mann",
+          istri: "Frau",
+          bersama: "Gemeinsam",
+          ownSuami: "Vom Mann",
+          ownIstri: "Von der Frau",
+          ownBersama: "Gemeinsam",
+          budgetCatHeading: "Budget nach Kategorie",
+          budgetCatDesc: "Ist-Ausgaben vs. Monatslimit",
+          assetSumHeading: "Konten, Portfolio & Rücklagen",
+          assetSumDesc: "Kontostände, Anlagen und Rücklagen",
+          langCurrHeading: "App-Sprache & Währung",
+          langCurrDesc: "Sprache, Anzeigewährung und Umrechnungskurs auf IDR-Basis wählen.",
+          langLabel: "App-Sprache",
+          currLabel: "Währung",
+          rateLabel: "Wechselkurs (1 Einheit = ... IDR)",
+          applyRateBtn: "Übernehmen",
+          resetRateBtn: "Standardkurs"
+        },
+        ko: {
+          dir: "ltr",
+          brandTitle: "Jurnal Budgeting",
+          darkBtn: "다크",
+          lightBtn: "라이트",
+          aiBtn: "AI 인식",
+          readyToast: "사용 준비 완료.",
+          tabs: {
+            dashboard: "대시보드",
+            jurnal: "가계부",
+            rekening: "계좌",
+            portofolio: "포트폴리오",
+            sinking: "목적자금",
+            hutang: "부채·채권",
+            ai: "AI 인식",
+            settings: "설정"
+          },
+          surplus: "현금흐름 흑자",
+          deficit: "현금흐름 적자",
+          totalBalanceLbl: "총 현금 및 계좌 잔액",
+          periodLbl: "조회 월",
+          incomeLbl: "수입",
+          expenseLbl: "지출",
+          remBudgetLbl: "남은 예산",
+          cashflowLbl: "순현금흐름",
+          coupleHeading: "남편·아내·공동 지출 비중",
+          coupleDesc: "선택한 기간의 주체별 지출 비율 확인",
+          suami: "남편",
+          istri: "아내",
+          bersama: "공동",
+          ownSuami: "남편 보유",
+          ownIstri: "아내 보유",
+          ownBersama: "공동 보유",
+          budgetCatHeading: "카테고리별 예산",
+          budgetCatDesc: "실제 지출 대비 월간 예산",
+          assetSumHeading: "계좌·포트폴리오·목적자금 요약",
+          assetSumDesc: "계좌 잔액, 투자 자산 및 목적자금",
+          langCurrHeading: "앱 언어 및 통화",
+          langCurrDesc: "표시 언어와 통화 및 IDR 기준 환율을 설정합니다.",
+          langLabel: "앱 언어",
+          currLabel: "통화",
+          rateLabel: "환율 (1 통화 단위 = ... IDR)",
+          applyRateBtn: "환율 적용",
+          resetRateBtn: "기본 환율"
+        },
+        pt: {
+          dir: "ltr",
+          brandTitle: "Jurnal Budgeting",
+          darkBtn: "Escuro",
+          lightBtn: "Claro",
+          aiBtn: "IA Identificar",
+          readyToast: "Pronto para uso.",
+          tabs: {
+            dashboard: "Painel",
+            jurnal: "Lançamentos",
+            rekening: "Contas",
+            portofolio: "Portfólio",
+            sinking: "Reservas",
+            hutang: "Dívidas",
+            ai: "IA Identificar",
+            settings: "Ajustes"
+          },
+          surplus: "SUPERÁVIT DE CAIXA",
+          deficit: "DÉFICIT DE CAIXA",
+          totalBalanceLbl: "Saldo Total de Caixa e Contas",
+          periodLbl: "Mês",
+          incomeLbl: "Receitas",
+          expenseLbl: "Despesas",
+          remBudgetLbl: "Orçamento Restante",
+          cashflowLbl: "Fluxo Líquido",
+          coupleHeading: "Gastos: Marido, Esposa e Conjunto",
+          coupleDesc: "Acompanhe a proporção de despesas no período",
+          suami: "Marido",
+          istri: "Esposa",
+          bersama: "Conjunto",
+          ownSuami: "Do Marido",
+          ownIstri: "Da Esposa",
+          ownBersama: "Conjunto",
+          budgetCatHeading: "Orçamento por Categoria",
+          budgetCatDesc: "Gasto real vs limite mensal",
+          assetSumHeading: "Resumo de Contas, Portfólio e Reservas",
+          assetSumDesc: "Saldos, investimentos e metas reservadas",
+          langCurrHeading: "Idioma e Moeda",
+          langCurrDesc: "Escolha o idioma do app, a moeda de exibição e a taxa a partir de IDR.",
+          langLabel: "Idioma do App",
+          currLabel: "Moeda",
+          rateLabel: "Taxa de Câmbio (1 Unidade = ... IDR)",
+          applyRateBtn: "Aplicar Taxa",
+          resetRateBtn: "Taxa Padrão"
+        }
+      };
+
+      function getCurrentMonthKey() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, "0");
+        return y + "-" + m;
+      }
+
+      function getCurrentDateKey() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, "0");
+        var d = String(now.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      var START_PERIOD = getCurrentMonthKey();
+      var START_DATE = getCurrentDateKey();
+
+      var DEFAULT_TAXONOMY = {
+        "Pengeluaran": {
+          "Kebutuhan Dapur & Makan": ["Belanja Pasar / Sayur", "Minimarket & Sembako", "Makan di Luar / Jajan", "Kopi & Minuman"],
+          "Tagihan & Utilitas": ["Listrik & Air", "Internet & Pulsa", "Gas & Galon", "Iuran Lingkungan"],
+          "Transportasi & Perjalanan": ["BBM / Bensin", "Parkir & Tol", "Servis Kendaraan", "Perjalanan Luar Kota"],
+          "Anak & Kesehatan": ["Kebutuhan Anak", "Obat & Vitamin", "Dokter / Klinik"],
+          "Pribadi & Sosial": ["Sedekah / Zakat", "Belanja Pribadi", "Hadiah & Keluarga"]
+        },
+        "Pemasukan": {
+          "Gaji & Penghasilan": ["Gaji Bulanan", "Bonus / THR", "Hasil Usaha / Freelance", "Dividen / Imbal Hasil"]
+        },
+        "Transfer": {
+          "Transfer Antar Akun": ["Pindah Dana Rekening", "Top Up E-Wallet / QRIS", "Tarik Tunai"]
+        }
+      };
+
+      var DEFAULT_BUDGETS = {
+        "Kebutuhan Dapur & Makan": 3000000,
+        "Tagihan & Utilitas": 1250000,
+        "Transportasi & Perjalanan": 1200000,
+        "Anak & Kesehatan": 1000000,
+        "Pribadi & Sosial": 750000
+      };
+
+      function createDefaultState() {
+        var p = getCurrentMonthKey();
+        var d1 = p + "-02";
+        var d2 = p + "-04";
+        var d3 = p + "-05";
+        return {
+          activeView: "dashboard",
+          period: p,
+          owner: "Suami",
+          portfolioFilter: "ALL",
+          accounts: [
+            "Bank Jago",
+            "BCA Keluarga",
+            "BRI / BSI",
+            "E-Wallet / QRIS",
+            "Cash / Dompet"
+          ],
+          openingBalances: {
+            "Bank Jago": 4000000,
+            "BCA Keluarga": 5500000,
+            "BRI / BSI": 2600000,
+            "E-Wallet / QRIS": 650000,
+            "Cash / Dompet": 400000
+          },
+          actualBalances: {
+            "Bank Jago": 4000000,
+            "BCA Keluarga": 5500000,
+            "BRI / BSI": 2600000,
+            "E-Wallet / QRIS": 650000,
+            "Cash / Dompet": 400000
+          },
+          taxonomy: JSON.parse(JSON.stringify(DEFAULT_TAXONOMY)),
+          budgets: Object.assign({}, DEFAULT_BUDGETS),
+          transactions: [
+            {
+              id: "tx-init-1",
+              date: d1,
+              month: p,
+              owner: "Suami",
+              type: "Pemasukan",
+              category: "Gaji & Penghasilan",
+              subCategory: "Gaji Bulanan",
+              account: "Bank Jago",
+              targetAccount: "",
+              amount: 10000000,
+              notes: "Gaji bulanan Suami"
+            },
+            {
+              id: "tx-init-2",
+              date: d2,
+              month: p,
+              owner: "Istri",
+              type: "Pengeluaran",
+              category: "Kebutuhan Dapur & Makan",
+              subCategory: "Minimarket & Sembako",
+              account: "BRI / BSI",
+              targetAccount: "",
+              amount: 245000,
+              notes: "Belanja kebutuhan dapur & bahan masak"
+            },
+            {
+              id: "tx-init-3",
+              date: d3,
+              month: p,
+              owner: "Bersama",
+              type: "Pengeluaran",
+              category: "Transportasi & Perjalanan",
+              subCategory: "Perjalanan Luar Kota",
+              account: "BCA Keluarga",
+              targetAccount: "",
+              amount: 165000,
+              notes: "BBM & tol perjalanan keluarga"
+            }
+          ],
+          investments: [
+            {
+              id: "inv-1",
+              owner: "Suami",
+              instrument: "Saham",
+              platform: "Stockbit",
+              name: "BRPT",
+              units: 500,
+              price: 1120,
+              capital: 500000
+            },
+            {
+              id: "inv-2",
+              owner: "Suami",
+              instrument: "Saham",
+              platform: "Stockbit",
+              name: "ADRO",
+              units: 300,
+              price: 2450,
+              capital: 680000
+            },
+            {
+              id: "inv-3",
+              owner: "Suami",
+              instrument: "Saham",
+              platform: "Stockbit",
+              name: "BUMI",
+              units: 2000,
+              price: 135,
+              capital: 240000
+            },
+            {
+              id: "inv-4",
+              owner: "Suami",
+              instrument: "Saham",
+              platform: "Stockbit",
+              name: "SRTG",
+              units: 200,
+              price: 1850,
+              capital: 350000
+            },
+            {
+              id: "inv-5",
+              owner: "Istri",
+              instrument: "Reksadana",
+              platform: "Bibit",
+              name: "Sucorinvest Sharia Balanced Fund",
+              units: 1200,
+              price: 2680,
+              capital: 2950000
+            },
+            {
+              id: "inv-6",
+              owner: "Istri",
+              instrument: "Emas",
+              platform: "Emas/Pegadaian",
+              name: "Emas Batangan / Tabungan Emas",
+              units: 3,
+              price: 1520000,
+              capital: 4200000
+            },
+            {
+              id: "inv-7",
+              owner: "Bersama",
+              instrument: "Saham",
+              platform: "IPOT",
+              name: "WIFI",
+              units: 400,
+              price: 420,
+              capital: 150000
+            },
+            {
+              id: "inv-8",
+              owner: "Bersama",
+              instrument: "Saham",
+              platform: "IPOT",
+              name: "ADMR",
+              units: 200,
+              price: 1480,
+              capital: 270000
+            },
+            {
+              id: "inv-9",
+              owner: "Bersama",
+              instrument: "Saham",
+              platform: "IPOT",
+              name: "INDS",
+              units: 100,
+              price: 1950,
+              capital: 180000
+            },
+            {
+              id: "inv-10",
+              owner: "Bersama",
+              instrument: "Saham",
+              platform: "IPOT",
+              name: "KKGI",
+              units: 300,
+              price: 540,
+              capital: 150000
+            }
+          ],
+          sinkingFunds: [
+            {
+              id: "sf-1",
+              title: "Pajak & Servis Kendaraan",
+              target: 3500000,
+              saved: 1500000
+            }
+          ],
+          debts: [
+            {
+              id: "debt-1",
+              kind: "Hutang",
+              party: "Cicilan Rumah Tangga",
+              amount: 900000
+            }
+          ],
+          syncQueue: []
+        };
+      }
+
+      /* =====================================================================
+         2. HYBRID STORAGE (LOCALSTORAGE + AUTOMATIC IN-MEMORY FALLBACK)
+         ===================================================================== */
+      var memoryStore = {};
+      var app = {
+        state: createDefaultState(),
+        theme: "light",
+        lang: "id",
+        currency: "IDR",
+        idrRates: Object.assign({}, DEFAULT_IDR_RATES),
+        webhookUrl: "",
+        customGeminiKey: "",
+        lastImageBase64: "",
+        lastImageMime: "image/jpeg",
+        lastImageDataUrl: "",
+        lastAiTarget: "jurnal"
+      };
+
+      function safeGetItem(key) {
+        try {
+          if (window.localStorage) return window.localStorage.getItem(key);
+        } catch (_) {}
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      }
+
+      function safeSetItem(key, val) {
+        memoryStore[key] = val;
+        try {
+          if (window.localStorage) window.localStorage.setItem(key, val);
+        } catch (_) {}
+      }
+
+      function saveApp() {
+        try {
+          safeSetItem(STORAGE_KEYS.DATA, JSON.stringify(app.state));
+          safeSetItem(STORAGE_KEYS.THEME, app.theme);
+          safeSetItem(STORAGE_KEYS.LANG, app.lang || "id");
+          safeSetItem(STORAGE_KEYS.CURRENCY, app.currency || "IDR");
+          safeSetItem(STORAGE_KEYS.RATES, JSON.stringify(app.idrRates || DEFAULT_IDR_RATES));
+          safeSetItem(STORAGE_KEYS.WEBHOOK, app.webhookUrl || "");
+          safeSetItem(STORAGE_KEYS.GEMINI_KEY, app.customGeminiKey || "");
+        } catch (_) {}
+      }
+
+      function loadApp() {
+        try {
+          var savedTheme = safeGetItem(STORAGE_KEYS.THEME);
+          if (savedTheme === "dark" || savedTheme === "light") {
+            app.theme = savedTheme;
+          } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            app.theme = "dark";
+          }
+
+          var savedLang = safeGetItem(STORAGE_KEYS.LANG);
+          if (savedLang && Object.prototype.hasOwnProperty.call(I18N, savedLang)) {
+            app.lang = savedLang;
+          }
+
+          var savedCurr = safeGetItem(STORAGE_KEYS.CURRENCY);
+          if (savedCurr && Object.prototype.hasOwnProperty.call(CURRENCY_META, savedCurr)) {
+            app.currency = savedCurr;
+          }
+
+          var savedRates = safeGetItem(STORAGE_KEYS.RATES);
+          if (savedRates) {
+            var parsedRates = JSON.parse(savedRates);
+            if (parsedRates && typeof parsedRates === "object") {
+              app.idrRates = Object.assign({}, DEFAULT_IDR_RATES, parsedRates);
+            }
+          }
+
+          var savedHook = safeGetItem(STORAGE_KEYS.WEBHOOK);
+          if (typeof savedHook === "string") app.webhookUrl = savedHook;
+
+          var savedKey = safeGetItem(STORAGE_KEYS.GEMINI_KEY);
+          if (typeof savedKey === "string") app.customGeminiKey = savedKey;
+
+          var raw = safeGetItem(STORAGE_KEYS.DATA);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            var base = createDefaultState();
+            if (parsed && typeof parsed === "object") {
+              if (parsed.activeView) base.activeView = parsed.activeView;
+              if (parsed.period) base.period = parsed.period;
+              if (parsed.owner === "Suami" || parsed.owner === "Istri" || parsed.owner === "Bersama") {
+                base.owner = parsed.owner;
+              }
+              if (parsed.portfolioFilter === "ALL" || parsed.portfolioFilter === "Suami" || parsed.portfolioFilter === "Istri" || parsed.portfolioFilter === "Bersama") {
+                base.portfolioFilter = parsed.portfolioFilter;
+              }
+              if (Array.isArray(parsed.accounts) && parsed.accounts.length) base.accounts = parsed.accounts;
+              if (parsed.openingBalances && typeof parsed.openingBalances === "object") {
+                base.openingBalances = Object.assign({}, base.openingBalances, parsed.openingBalances);
+              }
+              if (parsed.actualBalances && typeof parsed.actualBalances === "object") {
+                base.actualBalances = Object.assign({}, base.actualBalances, parsed.actualBalances);
+              }
+              if (parsed.taxonomy && typeof parsed.taxonomy === "object") base.taxonomy = parsed.taxonomy;
+              if (parsed.budgets && typeof parsed.budgets === "object") {
+                base.budgets = Object.assign({}, base.budgets, parsed.budgets);
+              }
+              if (Array.isArray(parsed.transactions)) base.transactions = parsed.transactions;
+              if (Array.isArray(parsed.investments)) base.investments = parsed.investments;
+              if (Array.isArray(parsed.sinkingFunds)) base.sinkingFunds = parsed.sinkingFunds;
+              if (Array.isArray(parsed.debts)) base.debts = parsed.debts;
+              if (Array.isArray(parsed.syncQueue)) base.syncQueue = parsed.syncQueue;
+            }
+            app.state = base;
+          }
+        } catch (_) {
+          app.state = createDefaultState();
+        }
+      }
+
+      /* =====================================================================
+         3. LANGUAGE, CURRENCY & FORMATTING HELPERS
+         ===================================================================== */
+      function tr() {
+        return I18N[app.lang] || I18N.id;
+      }
+
+      function toMoney(val) {
+        if (typeof val === "number") return isFinite(val) ? Math.max(0, Math.round(val)) : 0;
+        var clean = String(val || "").replace(/[^\d-]/g, "");
+        if (!clean || clean === "-") return 0;
+        var n = parseInt(clean, 10);
+        return isNaN(n) ? 0 : Math.max(0, n);
+      }
+
+      function toFloat(val) {
+        if (typeof val === "number") return isFinite(val) ? Math.max(0, val) : 0;
+        var s = String(val || "").trim();
+        if (!s) return 0;
+        if (s.indexOf(",") !== -1 && s.indexOf(".") !== -1) s = s.replace(/\./g, "").replace(",", ".");
+        else if (s.indexOf(",") !== -1) s = s.replace(",", ".");
+        var n = parseFloat(s.replace(/[^\d.]/g, ""));
+        return isNaN(n) ? 0 : Math.max(0, n);
+      }
+
+      function formatDots(n) {
+        return toMoney(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      function getActiveRate() {
+        var code = app.currency || "IDR";
+        if (code === "IDR") return 1;
+        var r = toFloat((app.idrRates && app.idrRates[code]) || DEFAULT_IDR_RATES[code] || 1);
+        return r > 0 ? r : 1;
+      }
+
+      function formatConvertedNumber(idrAmount, signed) {
+        var code = app.currency || "IDR";
+        var meta = CURRENCY_META[code] || CURRENCY_META.IDR;
+        var raw = Number(idrAmount) || 0;
+        var rate = getActiveRate();
+        var converted = code === "IDR" ? raw : raw / rate;
+        var absVal = Math.abs(converted);
+
+        var formattedNum;
+        if (meta.decimals === 0) {
+          var rounded = Math.round(absVal);
+          formattedNum = rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        } else {
+          var fixed = absVal.toFixed(meta.decimals);
+          var parts = fixed.split(".");
+          parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+          formattedNum = parts.join(".");
+        }
+
+        var prefix = "";
+        if (signed) {
+          if (raw < 0) prefix = "-";
+          else if (raw > 0) prefix = "+";
+        } else if (raw < 0) {
+          prefix = "-";
+        }
+
+        return prefix + meta.symbol + formattedNum;
+      }
+
+      function formatRp(n) {
+        return formatConvertedNumber(n, false);
+      }
+
+      function formatSignedRp(n) {
+        return formatConvertedNumber(n, true);
+      }
+
+      function escHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg, tone) {
+        var bar = document.getElementById("toastBar");
+        var txt = document.getElementById("toastText");
+        if (!bar || !txt) return;
+        txt.textContent = msg;
+        bar.classList.remove("ok", "warn", "err", "hidden");
+        bar.classList.add(tone || "ok");
+      }
+
+      function ownerBadgeClass(owner) {
+        if (owner === "Istri") return "badge-istri";
+        if (owner === "Bersama") return "badge-bersama";
+        return "badge-suami";
+      }
+
+      function ownerDisplayLabel(owner) {
+        var dict = tr();
+        if (owner === "Istri") return dict.ownIstri;
+        if (owner === "Bersama") return dict.ownBersama;
+        return dict.ownSuami;
+      }
+
+      function applyLocalization() {
+        var dict = tr();
+        document.documentElement.setAttribute("lang", app.lang || "id");
+        document.documentElement.setAttribute("dir", dict.dir || "ltr");
+
+        var brandEl = document.getElementById("headerBrandTitle");
+        if (brandEl) brandEl.textContent = "Jurnal Budgeting";
+
+        var aiBtnTxt = document.getElementById("headerAiBtnText");
+        if (aiBtnTxt) aiBtnTxt.textContent = dict.aiBtn;
+
+        var themeTxt = document.getElementById("themeToggleText");
+        if (themeTxt) themeTxt.textContent = app.theme === "dark" ? dict.lightBtn : dict.darkBtn;
+
+        var tabEls = document.querySelectorAll("[data-i18n-tab]");
+        for (var i = 0; i < tabEls.length; i++) {
+          var key = tabEls[i].getAttribute("data-i18n-tab");
+          if (key && dict.tabs && dict.tabs[key]) {
+            tabEls[i].textContent = dict.tabs[key];
+          }
+        }
+
+        var langCurrH = document.getElementById("langCurrHeading");
+        if (langCurrH) langCurrH.textContent = dict.langCurrHeading;
+        var langCurrD = document.getElementById("langCurrDesc");
+        if (langCurrD) langCurrD.textContent = dict.langCurrDesc;
+        var langLbl = document.getElementById("appLanguageLabel");
+        if (langLbl) langLbl.textContent = dict.langLabel;
+        var currLbl = document.getElementById("appCurrencyLabel");
+        if (currLbl) currLbl.textContent = dict.currLabel;
+        var rateLbl = document.getElementById("currencyRateLabel");
+        if (rateLbl) rateLbl.textContent = dict.rateLabel;
+        var applyRateBtn = document.getElementById("applyCurrencyRateBtn");
+        if (applyRateBtn) applyRateBtn.textContent = dict.applyRateBtn;
+        var resetRateBtn = document.getElementById("resetCurrencyRateBtn");
+        if (resetRateBtn) resetRateBtn.textContent = dict.resetRateBtn;
+
+        var langSel = document.getElementById("appLanguageSelect");
+        if (langSel) langSel.value = app.lang || "id";
+
+        var currSel = document.getElementById("appCurrencySelect");
+        if (currSel) currSel.value = app.currency || "IDR";
+
+        var rateInp = document.getElementById("currencyRateInput");
+        if (rateInp && document.activeElement !== rateInp) {
+          rateInp.value = String(getActiveRate());
+        }
+
+        var lcBadge = document.getElementById("activeLangCurrBadge");
+        if (lcBadge) {
+          lcBadge.textContent = String(app.lang || "id").toUpperCase() + " • " + (app.currency || "IDR");
+        }
+      }
+
+      /* =====================================================================
+         4. THEME & UNIFORM TAB NAVIGATION
+         ===================================================================== */
+      function applyTheme() {
+        var isDark = app.theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        var dict = tr();
+        var txt = document.getElementById("themeToggleText");
+        if (txt) txt.textContent = isDark ? dict.lightBtn : dict.darkBtn;
+      }
+
+      function toggleTheme() {
+        app.theme = app.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveApp();
+        showToast((app.theme === "dark" ? "Dark Mode" : "Light Mode") + ".", "ok");
+      }
+
+      function switchView(viewName) {
+        if (!viewName) return;
+        app.state.activeView = viewName;
+        saveApp();
+
+        var tabs = document.querySelectorAll(".uniform-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          var isMatch = tabs[i].getAttribute("data-nav") === viewName;
+          tabs[i].classList.toggle("active", isMatch);
+          tabs[i].setAttribute("aria-selected", isMatch ? "true" : "false");
+        }
+
+        var sections = document.querySelectorAll(".view-section");
+        for (var j = 0; j < sections.length; j++) {
+          sections[j].classList.toggle("hidden", sections[j].id !== "view-" + viewName);
+        }
+
+        renderAll();
+      }
+
+      /* =====================================================================
+         5. UNIFIED SMART AI IDENTIFIER (RECEIPT/PROOF vs PORTFOLIO RECAP)
+         ===================================================================== */
+      var SAMPLE_DOCS = {
+        minimarket: {
+          target_modul: "jurnal",
+          title: "Struk Belanja Minimarket",
+          tanggal: START_DATE,
+          pemilik: "Istri",
+          jenis_transaksi: "Pengeluaran",
+          kategori: "Kebutuhan Dapur & Makan",
+          sub_kategori: "Minimarket & Sembako",
+          sumber_akun: "BRI / BSI",
+          nominal: 152000,
+          catatan: "Minimarket - Beras, Susu & Kebutuhan Dapur",
+          confidence: "98% • Jurnal Transaksi",
+          alasan: "Terdeteksi struk kasir dengan total pembayaran akhir Rp 152.000 untuk kebutuhan dapur.",
+          svg:
+            '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360">' +
+            '<rect width="320" height="360" fill="#ffffff"/>' +
+            '<text x="160" y="38" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#0f172a">STRUK BELANJA</text>' +
+            '<text x="160" y="60" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">TGL: ' + START_DATE + '</text>' +
+            '<text x="24" y="106" font-family="monospace" font-size="12" fill="#0f172a">BERAS &amp; SEMBAKO       114.000</text>' +
+            '<text x="24" y="132" font-family="monospace" font-size="12" fill="#0f172a">SUSU &amp; LAINNYA          38.000</text>' +
+            '<line x1="20" y1="156" x2="300" y2="156" stroke="#94a3b8" stroke-dasharray="4 4"/>' +
+            '<text x="24" y="192" font-family="monospace" font-size="15" font-weight="bold" fill="#0f172a">TOTAL BAYAR          152.000</text>' +
+            '</svg>'
+        },
+        qris_makan: {
+          target_modul: "jurnal",
+          title: "Bukti Pembayaran QRIS",
+          tanggal: START_DATE,
+          pemilik: "Bersama",
+          jenis_transaksi: "Pengeluaran",
+          kategori: "Kebutuhan Dapur & Makan",
+          sub_kategori: "Makan di Luar / Jajan",
+          sumber_akun: "E-Wallet / QRIS",
+          nominal: 84000,
+          catatan: "QRIS Makan Bersama",
+          confidence: "97% • Jurnal Transaksi",
+          alasan: "Terdeteksi bukti pembayaran QRIS berhasil senilai Rp 84.000.",
+          svg:
+            '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360">' +
+            '<rect width="320" height="360" fill="#ecfdf5"/>' +
+            '<rect x="20" y="24" width="280" height="312" rx="18" fill="#ffffff" stroke="#a7f3d0"/>' +
+            '<text x="160" y="88" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#065f46">Pembayaran QRIS Berhasil</text>' +
+            '<text x="160" y="148" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#0f172a">Rp 84.000</text>' +
+            '<text x="160" y="186" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#64748b">' + START_DATE + '</text>' +
+            '</svg>'
+        },
+        porto_bibit: {
+          target_modul: "portofolio",
+          title: "Rekap Reksadana Bibit",
+          pemilik_aset: "Istri",
+          instrumen: "Reksadana",
+          platform: "Bibit",
+          nama_aset: "Sucorinvest Sharia Balanced Fund",
+          jumlah_unit: 1350,
+          harga_unit: 2740,
+          nilai_modal: 3200000,
+          confidence: "97% • Portofolio Investasi",
+          alasan: "Terdeteksi laporan rekap reksadana Sucorinvest Sharia Balanced Fund di platform Bibit (1.350 unit @ Rp 2.740).",
+          svg:
+            '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360">' +
+            '<rect width="320" height="360" fill="#f0fdf4"/>' +
+            '<rect x="18" y="20" width="284" height="320" rx="16" fill="#ffffff" stroke="#bbf7d0"/>' +
+            '<text x="160" y="54" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#065f46">REKAP PORTOFOLIO • BIBIT</text>' +
+            '<text x="160" y="92" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f172a">Sucorinvest Sharia Balanced Fund</text>' +
+            '<text x="32" y="140" font-family="monospace" font-size="12" fill="#334155">Unit  : 1350</text>' +
+            '<text x="32" y="168" font-family="monospace" font-size="12" fill="#334155">NAB   : Rp 2.740</text>' +
+            '<text x="32" y="196" font-family="monospace" font-size="12" fill="#334155">Modal : Rp 3.200.000</text>' +
+            '</svg>'
+        },
+        porto_saham: {
+          target_modul: "portofolio",
+          title: "Rekap Saham Stockbit",
+          pemilik_aset: "Suami",
+          instrumen: "Saham",
+          platform: "Stockbit",
+          nama_aset: "ADRO",
+          jumlah_unit: 400,
+          harga_unit: 2520,
+          nilai_modal: 920000,
+          confidence: "96% • Portofolio Investasi",
+          alasan: "Terdeteksi rekap kepemilikan saham ADRO pada platform Stockbit (400 unit/lembar @ Rp 2.520).",
+          svg:
+            '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360">' +
+            '<rect width="320" height="360" fill="#eff6ff"/>' +
+            '<rect x="18" y="20" width="284" height="320" rx="16" fill="#ffffff" stroke="#bfdbfe"/>' +
+            '<text x="160" y="54" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e40af">REKAP SAHAM • STOCKBIT</text>' +
+            '<text x="160" y="92" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">ADRO</text>' +
+            '<text x="32" y="140" font-family="monospace" font-size="12" fill="#334155">Unit  : 400</text>' +
+            '<text x="32" y="168" font-family="monospace" font-size="12" fill="#334155">Harga : Rp 2.520</text>' +
+            '<text x="32" y="196" font-family="monospace" font-size="12" fill="#334155">Modal : Rp 920.000</text>' +
+            '</svg>'
+        }
+      };
+
+      function updateAiStatus(htmlMsg, mode) {
+        var box = document.getElementById("aiStatusBox");
+        if (!box) return;
+        box.innerHTML = htmlMsg;
+        box.classList.remove("loading", "success", "warning");
+        if (mode) box.classList.add(mode);
+      }
+
+      function matchClosestOption(list, candidate, fallback) {
+        if (!Array.isArray(list) || !list.length) return fallback || "";
+        if (!candidate) return fallback || list[0];
+        var low = String(candidate).toLowerCase().trim();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].toLowerCase() === low) return list[i];
+        }
+        for (var j = 0; j < list.length; j++) {
+          if (list[j].toLowerCase().indexOf(low) !== -1 || low.indexOf(list[j].toLowerCase()) !== -1) {
+            return list[j];
+          }
+        }
+        return fallback || list[0];
+      }
+
+      function populateAiCategorySelects(txType, prefCat, prefSub) {
+        var catSel = document.getElementById("aiTxCategory");
+        var subSel = document.getElementById("aiTxSubCategory");
+        if (!catSel || !subSel) return;
+
+        var validType = app.state.taxonomy[txType] ? txType : "Pengeluaran";
+        var catObj = app.state.taxonomy[validType] || DEFAULT_TAXONOMY["Pengeluaran"];
+        var cats = Object.keys(catObj);
+        var chosenCat = prefCat && catObj[prefCat] ? prefCat : cats[0];
+
+        var cHtml = "";
+        for (var i = 0; i < cats.length; i++) {
+          cHtml += '<option value="' + escHtml(cats[i]) + '"' + (cats[i] === chosenCat ? " selected" : "") + ">" + escHtml(cats[i]) + "</option>";
+        }
+        catSel.innerHTML = cHtml;
+
+        var subs = catObj[chosenCat] || ["Umum"];
+        var chosenSub = prefSub && subs.indexOf(prefSub) !== -1 ? prefSub : subs[0];
+        var sHtml = "";
+        for (var j = 0; j < subs.length; j++) {
+          sHtml += '<option value="' + escHtml(subs[j]) + '"' + (subs[j] === chosenSub ? " selected" : "") + ">" + escHtml(subs[j]) + "</option>";
+        }
+        subSel.innerHTML = sHtml;
+      }
+
+      function populateAiAccountSelect(prefAcc) {
+        var accSel = document.getElementById("aiTxAccount");
+        if (!accSel) return;
+        var html = "";
+        for (var i = 0; i < app.state.accounts.length; i++) {
+          var acc = app.state.accounts[i];
+          html += '<option value="' + escHtml(acc) + '">' + escHtml(acc) + "</option>";
+        }
+        accSel.innerHTML = html;
+        if (prefAcc && app.state.accounts.indexOf(prefAcc) !== -1) accSel.value = prefAcc;
+      }
+
+      function setAiTargetModule(target) {
+        var mod = target === "portofolio" ? "portofolio" : "jurnal";
+        app.lastAiTarget = mod;
+        var sel = document.getElementById("aiTargetModule");
+        if (sel) sel.value = mod;
+        var jBox = document.getElementById("aiFieldsJurnal");
+        var pBox = document.getElementById("aiFieldsPortofolio");
+        if (jBox) jBox.classList.toggle("hidden", mod !== "jurnal");
+        if (pBox) pBox.classList.toggle("hidden", mod !== "portofolio");
+      }
+
+      function applyAiResultToWorkspace(data) {
+        var target = data.target_modul === "portofolio" ? "portofolio" : "jurnal";
+        setAiTargetModule(target);
+
+        var panel = document.getElementById("aiEditablePanel");
+        if (panel) panel.classList.remove("hidden");
+
+        var resultCard = document.getElementById("aiResultCard");
+        var thumbImg = document.getElementById("receiptThumbImg");
+        var confBadge = document.getElementById("aiConfidenceBadge");
+        var reasonText = document.getElementById("aiReasonText");
+        var tagsWrap = document.getElementById("aiExtractedTags");
+
+        if (resultCard) resultCard.classList.remove("hidden");
+        if (thumbImg && app.lastImageDataUrl) thumbImg.src = app.lastImageDataUrl;
+        if (confBadge) {
+          confBadge.textContent = data.confidence || (target === "portofolio" ? "Rekap Portofolio" : "Bukti Transaksi");
+          confBadge.className = "badge badge-ok";
+        }
+        if (reasonText) {
+          reasonText.textContent = data.alasan || "Dokumen berhasil diklasifikasikan oleh AI.";
+        }
+
+        var txOwner = data.pemilik === "Istri" || data.pemilik === "Bersama" || data.pemilik === "Suami" ? data.pemilik : app.state.owner;
+        var txDate = /^\d{4}-\d{2}-\d{2}$/.test(String(data.tanggal || "")) ? data.tanggal : START_DATE;
+        var txType = app.state.taxonomy[data.jenis_transaksi] ? data.jenis_transaksi : "Pengeluaran";
+        var catMap = app.state.taxonomy[txType] || DEFAULT_TAXONOMY["Pengeluaran"];
+        var catKeys = Object.keys(catMap);
+        var chosenCat = matchClosestOption(catKeys, data.kategori, catKeys[0]);
+        var chosenSub = matchClosestOption(catMap[chosenCat] || [], data.sub_kategori, (catMap[chosenCat] || ["Umum"])[0]);
+        var chosenAcc = matchClosestOption(app.state.accounts, data.sumber_akun, app.state.accounts[0]);
+        var txAmt = toMoney(data.nominal);
+
+        document.getElementById("aiTxOwner").value = txOwner;
+        document.getElementById("aiTxDate").value = txDate;
+        document.getElementById("aiTxType").value = txType;
+        populateAiCategorySelects(txType, chosenCat, chosenSub);
+        populateAiAccountSelect(chosenAcc);
+        document.getElementById("aiTxAmount").value = txAmt > 0 ? formatDots(txAmt) : "";
+        document.getElementById("aiTxNotes").value = String(data.catatan || "").slice(0, 140);
+
+        var invOwner = data.pemilik_aset === "Istri" || data.pemilik_aset === "Bersama" || data.pemilik_aset === "Suami" ? data.pemilik_aset : "Suami";
+        var invInst = matchClosestOption(["Reksadana", "Saham", "Emas", "Deposito/Obligasi", "Lainnya"], data.instrumen, "Reksadana");
+        var invPlat = matchClosestOption(["Bibit", "Stockbit", "IPOT", "Emas/Pegadaian", "Bank/Lainnya"], data.platform, "Bibit");
+        var invName = String(data.nama_aset || data.catatan || "Aset Investasi").slice(0, 100);
+        var invUnits = toFloat(data.jumlah_unit) || 1;
+        var invPrice = toMoney(data.harga_unit) || txAmt;
+        var invCap = toMoney(data.nilai_modal) || Math.round(invUnits * invPrice);
+
+        document.getElementById("aiInvOwner").value = invOwner;
+        document.getElementById("aiInvInstrument").value = invInst;
+        document.getElementById("aiInvPlatform").value = invPlat;
+        document.getElementById("aiInvName").value = invName;
+        document.getElementById("aiInvUnits").value = String(invUnits);
+        document.getElementById("aiInvPrice").value = invPrice > 0 ? formatDots(invPrice) : "";
+        document.getElementById("aiInvCapital").value = invCap > 0 ? formatDots(invCap) : "";
+
+        if (tagsWrap) {
+          if (target === "portofolio") {
+            tagsWrap.innerHTML =
+              '<span class="badge badge-info">Portofolio</span>' +
+              '<span class="badge ' + ownerBadgeClass(invOwner) + '">' + escHtml(ownerDisplayLabel(invOwner)) + "</span>" +
+              '<span class="badge badge-ok">' + escHtml(invInst) + " • " + escHtml(invPlat) + "</span>" +
+              '<span class="badge badge-info">' + escHtml(invName) + "</span>";
+          } else {
+            tagsWrap.innerHTML =
+              '<span class="badge badge-info">Jurnal</span>' +
+              '<span class="badge ' + ownerBadgeClass(txOwner) + '">' + escHtml(txOwner) + "</span>" +
+              '<span class="badge badge-ok">' + (txAmt > 0 ? formatRp(txAmt) : "-") + "</span>" +
+              '<span class="badge badge-ok">' + escHtml(chosenCat) + " → " + escHtml(chosenSub) + "</span>";
+          }
+        }
+      }
+
+      function transferAiToFormAndSwitch(goToTab) {
+        var target = (document.getElementById("aiTargetModule") || {}).value || app.lastAiTarget || "jurnal";
+        if (target === "portofolio") {
+          document.getElementById("invEditId").value = "";
+          document.getElementById("invOwner").value = document.getElementById("aiInvOwner").value || "Suami";
+          document.getElementById("invInstrument").value = document.getElementById("aiInvInstrument").value || "Reksadana";
+          document.getElementById("invPlatform").value = document.getElementById("aiInvPlatform").value || "Bibit";
+          document.getElementById("invName").value = document.getElementById("aiInvName").value || "";
+          document.getElementById("invUnits").value = document.getElementById("aiInvUnits").value || "1";
+          document.getElementById("invPrice").value = document.getElementById("aiInvPrice").value || "";
+          document.getElementById("invCapital").value = document.getElementById("aiInvCapital").value || "";
+          if (goToTab) switchView("portofolio");
+          showToast("OK", "ok");
+        } else {
+          var owner = document.getElementById("aiTxOwner").value || "Suami";
+          var dt = document.getElementById("aiTxDate").value || START_DATE;
+          var tp = document.getElementById("aiTxType").value || "Pengeluaran";
+          var cat = document.getElementById("aiTxCategory").value || "";
+          var sub = document.getElementById("aiTxSubCategory").value || "";
+          var acc = document.getElementById("aiTxAccount").value || app.state.accounts[0];
+          var amt = document.getElementById("aiTxAmount").value || "";
+          var nts = document.getElementById("aiTxNotes").value || "";
+
+          if (goToTab) switchView("jurnal");
+          resetTxForm();
+          setOwner(owner);
+          document.getElementById("txDate").value = dt;
+          syncMonthInput();
+          document.getElementById("txType").value = tp;
+          populateCategorySelects(cat, sub);
+          populateAccountSelects(acc, "");
+          document.getElementById("txAmount").value = amt;
+          document.getElementById("txNotes").value = nts;
+          showToast("OK", "ok");
+        }
+      }
+
+      function saveAiDirectToTarget() {
+        var target = (document.getElementById("aiTargetModule") || {}).value || app.lastAiTarget || "jurnal";
+        if (target === "portofolio") {
+          var invOwner = (document.getElementById("aiInvOwner") || {}).value || "Suami";
+          var invInst = (document.getElementById("aiInvInstrument") || {}).value || "Reksadana";
+          var invPlat = (document.getElementById("aiInvPlatform") || {}).value || "Bibit";
+          var invName = ((document.getElementById("aiInvName") || {}).value || "").trim();
+          var invUnits = toFloat((document.getElementById("aiInvUnits") || {}).value);
+          var invPrice = toMoney((document.getElementById("aiInvPrice") || {}).value);
+          var invCap = toMoney((document.getElementById("aiInvCapital") || {}).value);
+
+          if (!invName || invUnits <= 0 || invPrice <= 0) {
+            showToast("!", "err");
+            return;
+          }
+
+          app.state.investments.push({
+            id: "inv-" + Date.now(),
+            owner: invOwner,
+            instrument: invInst,
+            platform: invPlat,
+            name: invName,
+            units: invUnits,
+            price: invPrice,
+            capital: invCap > 0 ? invCap : Math.round(invUnits * invPrice)
+          });
+          saveApp();
+          renderAll();
+          switchView("portofolio");
+          showToast("OK", "ok");
+        } else {
+          var txOwner = (document.getElementById("aiTxOwner") || {}).value || "Suami";
+          var txDate = ((document.getElementById("aiTxDate") || {}).value || "").trim() || START_DATE;
+          var txType = (document.getElementById("aiTxType") || {}).value || "Pengeluaran";
+          var txCat = (document.getElementById("aiTxCategory") || {}).value || "";
+          var txSub = (document.getElementById("aiTxSubCategory") || {}).value || "";
+          var txAcc = (document.getElementById("aiTxAccount") || {}).value || app.state.accounts[0];
+          var txAmt = toMoney((document.getElementById("aiTxAmount") || {}).value);
+          var txNotes = ((document.getElementById("aiTxNotes") || {}).value || "").trim();
+
+          if (txAmt <= 0) {
+            showToast("!", "err");
+            return;
+          }
+
+          var txRecord = {
+            id: "tx-" + Date.now(),
+            date: txDate,
+            month: txDate.slice(0, 7),
+            owner: txOwner,
+            type: txType,
+            category: txCat,
+            subCategory: txSub,
+            account: txAcc,
+            targetAccount: "",
+            amount: txAmt,
+            notes: txNotes || txCat + " - " + txSub
+          };
+
+          app.state.transactions.unshift(txRecord);
+          app.state.period = txRecord.month;
+          if (app.webhookUrl && window.fetch) {
+            fetch(app.webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(txRecord)
+            }).catch(function () {});
+          } else {
+            app.state.syncQueue.push(txRecord);
+          }
+          saveApp();
+          renderAll();
+          switchView("jurnal");
+          showToast("OK", "ok");
+        }
+      }
+
+      function parseJsonSafe(rawText) {
+        var clean = String(rawText || "").trim();
+        clean = clean.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+        try {
+          return JSON.parse(clean);
+        } catch (_) {
+          var firstBrace = clean.indexOf("{");
+          var lastBrace = clean.lastIndexOf("}");
+          if (firstBrace !== -1 && lastBrace > firstBrace) {
+            try {
+              return JSON.parse(clean.slice(firstBrace, lastBrace + 1));
+            } catch (e2) {
+              return null;
+            }
+          }
+          return null;
+        }
+      }
+
+      function fetchWithBackoff(url, options, attempt) {
+        var step = attempt || 0;
+        return fetch(url, options).then(function (res) {
+          if (!res.ok && (res.status === 429 || res.status >= 500) && step < 3) {
+            var delay = Math.pow(2, step) * 1000;
+            return new Promise(function (resolve) {
+              setTimeout(resolve, delay);
+            }).then(function () {
+              return fetchWithBackoff(url, options, step + 1);
+            });
+          }
+          return res;
+        });
+      }
+
+      function analyzeDocumentWithGemini(base64Data, mimeType, fileNameHint) {
+        if (!base64Data) {
+          updateAiStatus("<strong>AI:</strong> -", "warning");
+          return;
+        }
+
+        updateAiStatus("<strong>AI:</strong> ...", "loading");
+
+        var categoriesSummary = [];
+        var types = Object.keys(app.state.taxonomy);
+        for (var i = 0; i < types.length; i++) {
+          var tp = types[i];
+          var cats = app.state.taxonomy[tp];
+          var catNames = Object.keys(cats);
+          for (var j = 0; j < catNames.length; j++) {
+            categoriesSummary.push(tp + " > " + catNames[j] + " [" + cats[catNames[j]].join(", ") + "]");
+          }
+        }
+
+        var promptText =
+          "Analyze this image and classify whether it is:\n" +
+          "A. Transaction proof (receipt, invoice, transfer/QRIS screenshot) -> set 'target_modul' = 'jurnal'.\n" +
+          "B. Investment portfolio summary (mutual fund, stock, gold, NAV, units/lots) -> set 'target_modul' = 'portofolio'.\n" +
+          "Note: All monetary numbers in the app are stored in IDR base.\n" +
+          "If target_modul = 'jurnal': 'nominal' (final total integer), 'tanggal' (YYYY-MM-DD), 'pemilik' ('Suami'|'Istri'|'Bersama'), 'jenis_transaksi' ('Pengeluaran'|'Pemasukan'|'Transfer'), 'kategori', 'sub_kategori' from:\n" +
+          categoriesSummary.join("\n") +
+          "\n'sumber_akun' from: " + app.state.accounts.join(", ") + ", 'catatan'.\n" +
+          "If target_modul = 'portofolio': 'pemilik_aset' ('Suami'|'Istri'|'Bersama'), 'instrumen', 'platform', 'nama_aset', 'jumlah_unit', 'harga_unit', 'nilai_modal'.\n" +
+          "Include 'confidence' and 'alasan'.";
+
+        var apiKey = (app.customGeminiKey || "").trim();
+        var endpoint =
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+          encodeURIComponent(apiKey);
+
+        var payload = {
+          contents: [
+            {
+              role: "user",
+              parts: [
+                { text: promptText },
+                {
+                  inlineData: {
+                    mimeType: mimeType || "image/jpeg",
+                    data: base64Data
+                  }
+                }
+              ]
+            }
+          ],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                target_modul: { type: "STRING" },
+                tanggal: { type: "STRING" },
+                pemilik: { type: "STRING" },
+                jenis_transaksi: { type: "STRING" },
+                kategori: { type: "STRING" },
+                sub_kategori: { type: "STRING" },
+                sumber_akun: { type: "STRING" },
+                nominal: { type: "NUMBER" },
+                catatan: { type: "STRING" },
+                pemilik_aset: { type: "STRING" },
+                instrumen: { type: "STRING" },
+                platform: { type: "STRING" },
+                nama_aset: { type: "STRING" },
+                jumlah_unit: { type: "NUMBER" },
+                harga_unit: { type: "NUMBER" },
+                nilai_modal: { type: "NUMBER" },
+                confidence: { type: "STRING" },
+                alasan: { type: "STRING" }
+              },
+              required: ["target_modul", "confidence", "alasan"]
+            }
+          }
+        };
+
+        fetchWithBackoff(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }, 0)
+          .then(function (response) {
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.json();
+          })
+          .then(function (result) {
+            var rawOut =
+              result &&
+              result.candidates &&
+              result.candidates[0] &&
+              result.candidates[0].content &&
+              result.candidates[0].content.parts &&
+              result.candidates[0].content.parts[0] &&
+              result.candidates[0].content.parts[0].text;
+
+            var parsed = parseJsonSafe(rawOut);
+            if (!parsed || typeof parsed !== "object") throw new Error("JSON");
+
+            applyAiResultToWorkspace(parsed);
+            updateAiStatus("<strong>AI:</strong> OK", "success");
+            showToast("OK", "ok");
+          })
+          .catch(function () {
+            var lowName = String(fileNameHint || "").toLowerCase();
+            var looksLikePorto = /porto|portfolio|bibit|stockbit|ipot|saham|reksadana|nab|emas/.test(lowName);
+            var cleanHint = String(fileNameHint || "")
+              .replace(/\.[a-z0-9]+$/i, "")
+              .replace(/[_-]+/g, " ")
+              .trim();
+
+            applyAiResultToWorkspace({
+              target_modul: looksLikePorto ? "portofolio" : "jurnal",
+              tanggal: START_DATE,
+              pemilik: app.state.owner,
+              jenis_transaksi: "Pengeluaran",
+              kategori: "Kebutuhan Dapur & Makan",
+              sub_kategori: "Minimarket & Sembako",
+              sumber_akun: app.state.accounts[0],
+              nominal: 0,
+              catatan: cleanHint,
+              pemilik_aset: "Suami",
+              instrumen: "Reksadana",
+              platform: "Bibit",
+              nama_aset: cleanHint || "",
+              jumlah_unit: 1,
+              harga_unit: 0,
+              nilai_modal: 0,
+              confidence: "Manual",
+              alasan: ""
+            });
+            updateAiStatus("<strong>AI:</strong> Manual", "warning");
+          });
+      }
+
+      function compressAndScanFile(file) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var originalDataUrl = String((ev && ev.target && ev.target.result) || "");
+          if (!originalDataUrl) return;
+
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var maxDim = 1280;
+              var w = img.width || 1;
+              var h = img.height || 1;
+              var ratio = Math.min(1, maxDim / Math.max(w, h));
+              var cw = Math.max(1, Math.round(w * ratio));
+              var ch = Math.max(1, Math.round(h * ratio));
+
+              var canvas = document.createElement("canvas");
+              canvas.width = cw;
+              canvas.height = ch;
+              var ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, cw, ch);
+
+              var compressedUrl = canvas.toDataURL("image/jpeg", 0.86);
+              var base64Part = compressedUrl.split(",")[1] || "";
+              app.lastImageDataUrl = compressedUrl;
+              app.lastImageBase64 = base64Part;
+              app.lastImageMime = "image/jpeg";
+
+              analyzeDocumentWithGemini(base64Part, "image/jpeg", file.name);
+            } catch (_) {
+              var rawBase64 = originalDataUrl.split(",")[1] || "";
+              app.lastImageDataUrl = originalDataUrl;
+              app.lastImageBase64 = rawBase64;
+              app.lastImageMime = file.type || "image/jpeg";
+              analyzeDocumentWithGemini(rawBase64, app.lastImageMime, file.name);
+            }
+          };
+          img.onerror = function () {
+            updateAiStatus("<strong>AI:</strong> Error", "warning");
+          };
+          img.src = originalDataUrl;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function runSampleDoc(sampleKey) {
+        var sample = SAMPLE_DOCS[sampleKey] || SAMPLE_DOCS.minimarket;
+        var svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(sample.svg);
+        app.lastImageDataUrl = svgDataUrl;
+        app.lastImageBase64 = "";
+
+        applyAiResultToWorkspace(sample);
+        updateAiStatus("<strong>AI:</strong> " + escHtml(sample.title), "success");
+        showToast("OK", "ok");
+      }
+
+      /* =====================================================================
+         6. TRANSACTION FORM, TAXONOMY & ACCOUNT LEDGER
+         ===================================================================== */
+      function setOwner(owner) {
+        var chosen = owner === "Istri" || owner === "Bersama" ? owner : "Suami";
+        app.state.owner = chosen;
+        var hid = document.getElementById("txOwner");
+        if (hid) hid.value = chosen;
+
+        var bSuami = document.getElementById("ownerBtnSuami");
+        var bIstri = document.getElementById("ownerBtnIstri");
+        var bBersama = document.getElementById("ownerBtnBersama");
+        if (bSuami) bSuami.className = "owner-btn" + (chosen === "Suami" ? " active-suami" : "");
+        if (bIstri) bIstri.className = "owner-btn" + (chosen === "Istri" ? " active-istri" : "");
+        if (bBersama) bBersama.className = "owner-btn" + (chosen === "Bersama" ? " active-bersama" : "");
+      }
+
+      function syncMonthInput() {
+        var dInp = document.getElementById("txDate");
+        var mInp = document.getElementById("txMonth");
+        if (!dInp || !mInp) return;
+        if (!dInp.value) dInp.value = START_DATE;
+        mInp.value = dInp.value.slice(0, 7);
+      }
+
+      function populateCategorySelects(preferredCat, preferredSub) {
+        var typeSel = document.getElementById("txType");
+        var catSel = document.getElementById("txCategory");
+        var subSel = document.getElementById("txSubCategory");
+        var targetWrap = document.getElementById("txTargetWrap");
+        if (!typeSel || !catSel || !subSel) return;
+
+        var txType = typeSel.value || "Pengeluaran";
+        if (targetWrap) targetWrap.classList.toggle("hidden", txType !== "Transfer");
+
+        var catObj = app.state.taxonomy[txType] || DEFAULT_TAXONOMY["Pengeluaran"];
+        var cats = Object.keys(catObj);
+        var chosenCat = preferredCat && catObj[preferredCat] ? preferredCat : cats[0];
+
+        var cHtml = "";
+        for (var i = 0; i < cats.length; i++) {
+          cHtml += '<option value="' + escHtml(cats[i]) + '"' + (cats[i] === chosenCat ? " selected" : "") + ">" + escHtml(cats[i]) + "</option>";
+        }
+        catSel.innerHTML = cHtml;
+
+        var subs = catObj[chosenCat] || ["Umum"];
+        var chosenSub = preferredSub && subs.indexOf(preferredSub) !== -1 ? preferredSub : subs[0];
+        var sHtml = "";
+        for (var j = 0; j < subs.length; j++) {
+          sHtml += '<option value="' + escHtml(subs[j]) + '"' + (subs[j] === chosenSub ? " selected" : "") + ">" + escHtml(subs[j]) + "</option>";
+        }
+        subSel.innerHTML = sHtml;
+      }
+
+      function populateAccountSelects(prefSrc, prefDst) {
+        var srcSel = document.getElementById("txAccount");
+        var dstSel = document.getElementById("txTargetAccount");
+        var html = "";
+        for (var i = 0; i < app.state.accounts.length; i++) {
+          var acc = app.state.accounts[i];
+          html += '<option value="' + escHtml(acc) + '">' + escHtml(acc) + "</option>";
+        }
+        if (srcSel) {
+          srcSel.innerHTML = html;
+          if (prefSrc && app.state.accounts.indexOf(prefSrc) !== -1) srcSel.value = prefSrc;
+        }
+        if (dstSel) {
+          dstSel.innerHTML = html;
+          if (prefDst && app.state.accounts.indexOf(prefDst) !== -1) dstSel.value = prefDst;
+          else if (app.state.accounts.length > 1) dstSel.value = app.state.accounts[1];
+        }
+      }
+
+      function resetTxForm() {
+        document.getElementById("txEditId").value = "";
+        document.getElementById("txFormHeading").textContent = "Form Transaksi Jurnal";
+        document.getElementById("txEditingPill").classList.add("hidden");
+        document.getElementById("txSaveBtn").textContent = "💾 Simpan Transaksi";
+
+        var dInp = document.getElementById("txDate");
+        if (dInp) dInp.value = START_DATE;
+        syncMonthInput();
+        setOwner(app.state.owner || "Suami");
+
+        var tSel = document.getElementById("txType");
+        if (tSel) tSel.value = "Pengeluaran";
+        populateCategorySelects();
+        populateAccountSelects();
+
+        document.getElementById("txAmount").value = "";
+        document.getElementById("txNotes").value = "";
+      }
+
+      function resetInvestmentForm() {
+        var invF = document.getElementById("investmentForm");
+        if (invF) invF.reset();
+        document.getElementById("invEditId").value = "";
+        var heading = document.getElementById("invFormHeading");
+        if (heading) heading.textContent = "Tambah / Perbarui Posisi Investasi";
+        var badge = document.getElementById("invEditingBadge");
+        if (badge) badge.classList.add("hidden");
+        var btn = document.getElementById("invSaveBtn");
+        if (btn) btn.textContent = "💾 Simpan Investasi";
+      }
+
+      function computeAccountBalances() {
+        var ledger = {};
+        for (var i = 0; i < app.state.accounts.length; i++) {
+          var name = app.state.accounts[i];
+          var open = toMoney(app.state.openingBalances[name]);
+          var act = Object.prototype.hasOwnProperty.call(app.state.actualBalances, name)
+            ? toMoney(app.state.actualBalances[name])
+            : open;
+          ledger[name] = {
+            name: name,
+            opening: open,
+            inflow: 0,
+            outflow: 0,
+            ending: open,
+            actual: act,
+            diff: 0
+          };
+        }
+
+        for (var t = 0; t < app.state.transactions.length; t++) {
+          var tx = app.state.transactions[t];
+          var amt = toMoney(tx.amount);
+          var src = tx.account;
+          var dst = tx.targetAccount;
+
+          if (src && !ledger[src]) {
+            ledger[src] = { name: src, opening: 0, inflow: 0, outflow: 0, ending: 0, actual: 0, diff: 0 };
+          }
+
+          if (tx.type === "Pemasukan") {
+            if (src) ledger[src].inflow += amt;
+          } else if (tx.type === "Pengeluaran") {
+            if (src) ledger[src].outflow += amt;
+          } else if (tx.type === "Transfer") {
+            if (src) ledger[src].outflow += amt;
+            if (dst) {
+              if (!ledger[dst]) {
+                ledger[dst] = { name: dst, opening: 0, inflow: 0, outflow: 0, ending: 0, actual: 0, diff: 0 };
+              }
+              ledger[dst].inflow += amt;
+            }
+          }
+        }
+
+        var keys = Object.keys(ledger);
+        for (var k = 0; k < keys.length; k++) {
+          var row = ledger[keys[k]];
+          row.ending = row.opening + row.inflow - row.outflow;
+          row.diff = row.actual - row.ending;
+        }
+        return ledger;
+      }
+
+      function getAvailablePeriods() {
+        var map = {};
+        map[getCurrentMonthKey()] = true;
+        if (app.state.period) map[app.state.period] = true;
+        for (var i = 0; i < app.state.transactions.length; i++) {
+          if (app.state.transactions[i].month) map[app.state.transactions[i].month] = true;
+        }
+        return Object.keys(map).sort().reverse();
+      }
+
+      /* =====================================================================
+         7. RENDERERS FOR ALL TABS
+         ===================================================================== */
+      function renderDashboard() {
+        var dict = tr();
+        var periods = getAvailablePeriods();
+        if (periods.indexOf(app.state.period) === -1) app.state.period = periods[0];
+        var curPeriod = app.state.period;
+
+        var pSel = document.getElementById("periodSelector");
+        if (pSel) {
+          var pHtml = "";
+          for (var i = 0; i < periods.length; i++) {
+            pHtml += '<option value="' + escHtml(periods[i]) + '"' + (periods[i] === curPeriod ? " selected" : "") + ">" + escHtml(periods[i]) + "</option>";
+          }
+          pSel.innerHTML = pHtml;
+        }
+
+        var ledger = computeAccountBalances();
+        var accNames = Object.keys(ledger);
+        var totalBalance = 0;
+        for (var a = 0; a < accNames.length; a++) {
+          totalBalance += toMoney(ledger[accNames[a]].ending);
+        }
+        document.getElementById("heroTotalBalance").textContent = formatRp(totalBalance);
+
+        var income = 0;
+        var expense = 0;
+        var suamiSpend = 0;
+        var istriSpend = 0;
+        var bersamaSpend = 0;
+        var catSpent = {};
+
+        for (var t = 0; t < app.state.transactions.length; t++) {
+          var tx = app.state.transactions[t];
+          if (tx.month !== curPeriod) continue;
+          var amt = toMoney(tx.amount);
+          if (tx.type === "Pemasukan") {
+            income += amt;
+          } else if (tx.type === "Pengeluaran") {
+            expense += amt;
+            if (tx.owner === "Istri") istriSpend += amt;
+            else if (tx.owner === "Bersama") bersamaSpend += amt;
+            else suamiSpend += amt;
+            catSpent[tx.category] = (catSpent[tx.category] || 0) + amt;
+          }
+        }
+
+        var budgetCats = Object.keys(app.state.budgets);
+        var totalBudget = 0;
+        for (var b = 0; b < budgetCats.length; b++) {
+          totalBudget += toMoney(app.state.budgets[budgetCats[b]]);
+        }
+
+        var remBudget = totalBudget - expense;
+        var cashflow = income - expense;
+        var isSurplus = cashflow >= 0;
+
+        var cfBadge = document.getElementById("heroCashflowBadge");
+        if (cfBadge) {
+          cfBadge.textContent = isSurplus ? dict.surplus : dict.deficit;
+          cfBadge.className = "hero-badge" + (isSurplus ? "" : " deficit");
+        }
+
+        document.getElementById("heroMetricsGrid").innerHTML =
+          '<div class="hero-metric-item"><div class="hero-metric-lbl">' + escHtml(dict.incomeLbl) + '</div><div class="hero-metric-val tabular">' + formatRp(income) + '</div><div class="hero-metric-sub">' + escHtml(curPeriod) + '</div></div>' +
+          '<div class="hero-metric-item"><div class="hero-metric-lbl">' + escHtml(dict.expenseLbl) + '</div><div class="hero-metric-val tabular">' + formatRp(expense) + '</div><div class="hero-metric-sub">' + formatRp(totalBudget) + '</div></div>' +
+          '<div class="hero-metric-item"><div class="hero-metric-lbl">' + escHtml(dict.remBudgetLbl) + '</div><div class="hero-metric-val tabular">' + formatRp(Math.max(0, remBudget)) + '</div><div class="hero-metric-sub">' + (remBudget < 0 ? formatRp(Math.abs(remBudget)) : "OK") + '</div></div>' +
+          '<div class="hero-metric-item"><div class="hero-metric-lbl">' + escHtml(dict.cashflowLbl) + '</div><div class="hero-metric-val tabular">' + formatSignedRp(cashflow) + '</div><div class="hero-metric-sub">' + (app.currency || "IDR") + '</div></div>';
+
+        var totalCouple = suamiSpend + istriSpend + bersamaSpend;
+        var suamiPct = totalCouple > 0 ? Math.round((suamiSpend / totalCouple) * 100) : 34;
+        var istriPct = totalCouple > 0 ? Math.round((istriSpend / totalCouple) * 100) : 33;
+        var bersamaPct = totalCouple > 0 ? Math.max(0, 100 - suamiPct - istriPct) : 33;
+
+        document.getElementById("coupleShareBadge").textContent = suamiPct + "% • " + istriPct + "% • " + bersamaPct + "%";
+        document.getElementById("barSuamiShare").style.width = suamiPct + "%";
+        document.getElementById("barIstriShare").style.width = istriPct + "%";
+        document.getElementById("barBersamaShare").style.width = bersamaPct + "%";
+        document.getElementById("suamiPctText").textContent = suamiPct + "%";
+        document.getElementById("istriPctText").textContent = istriPct + "%";
+        document.getElementById("bersamaPctText").textContent = bersamaPct + "%";
+        document.getElementById("suamiTotalText").textContent = formatRp(suamiSpend);
+        document.getElementById("istriTotalText").textContent = formatRp(istriSpend);
+        document.getElementById("bersamaTotalText").textContent = formatRp(bersamaSpend);
+
+        var bHtml = "";
+        for (var c = 0; c < budgetCats.length; c++) {
+          var cName = budgetCats[c];
+          var pagu = toMoney(app.state.budgets[cName]);
+          var used = toMoney(catSpent[cName]);
+          var pct = pagu > 0 ? Math.round((used / pagu) * 100) : (used > 0 ? 100 : 0);
+          var fillCls = "progress-fill" + (pct >= 100 ? " danger" : (pct >= 80 ? " warn" : ""));
+          var pillCls = pct >= 100 ? "badge-danger" : (pct >= 80 ? "badge-warn" : "badge-ok");
+
+          bHtml +=
+            '<div class="item-card">' +
+              '<div class="item-top"><span class="item-title">' + escHtml(cName) + '</span><span class="badge ' + pillCls + '">' + pct + '%</span></div>' +
+              '<div class="item-meta tabular"><strong>' + formatRp(used) + '</strong> / ' + formatRp(pagu) + '</div>' +
+              '<div class="progress-track"><div class="' + fillCls + '" style="width:' + Math.min(100, pct) + '%"></div></div>' +
+            '</div>';
+        }
+        document.getElementById("dashBudgetList").innerHTML = bHtml;
+
+        var invVal = 0;
+        for (var iv = 0; iv < app.state.investments.length; iv++) {
+          invVal += Math.round(toFloat(app.state.investments[iv].units) * toMoney(app.state.investments[iv].price));
+        }
+        var sfVal = 0;
+        for (var sf = 0; sf < app.state.sinkingFunds.length; sf++) {
+          sfVal += toMoney(app.state.sinkingFunds[sf].saved);
+        }
+        var debtVal = 0;
+        for (var db = 0; db < app.state.debts.length; db++) {
+          debtVal += toMoney(app.state.debts[db].amount);
+        }
+
+        var assetHtml = "";
+        for (var k = 0; k < accNames.length; k++) {
+          var accRow = ledger[accNames[k]];
+          assetHtml +=
+            '<div class="item-card">' +
+              '<div class="item-top">' +
+                '<span class="item-title">' + escHtml(accRow.name) + '</span>' +
+                '<span class="item-title tabular" style="color:var(--accent-ink);">' + formatRp(accRow.ending) + '</span>' +
+              '</div>' +
+            '</div>';
+        }
+        assetHtml +=
+          '<div class="item-card">' +
+            '<div class="item-top"><span class="item-title">' + escHtml(dict.tabs.portofolio) + ' &amp; ' + escHtml(dict.tabs.sinking) + '</span><span class="badge badge-info">' + (app.currency || "IDR") + '</span></div>' +
+            '<div class="item-meta tabular">' + escHtml(dict.tabs.portofolio) + ': <strong>' + formatRp(invVal) + '</strong> • ' + escHtml(dict.tabs.sinking) + ': <strong>' + formatRp(sfVal) + '</strong> • ' + escHtml(dict.tabs.hutang) + ': <strong>' + formatRp(debtVal) + '</strong></div>' +
+          '</div>';
+        document.getElementById("dashAssetSummary").innerHTML = assetHtml;
+      }
+
+      function renderJournalHistory() {
+        var container = document.getElementById("txHistoryList");
+        var countPill = document.getElementById("txCountPill");
+        if (!container) return;
+
+        var fOwner = (document.getElementById("filterOwner") || {}).value || "ALL";
+        var fType = (document.getElementById("filterType") || {}).value || "ALL";
+        var fQuery = ((document.getElementById("filterQuery") || {}).value || "").trim().toLowerCase();
+
+        var filtered = [];
+        for (var i = 0; i < app.state.transactions.length; i++) {
+          var tx = app.state.transactions[i];
+          if (fOwner !== "ALL" && tx.owner !== fOwner) continue;
+          if (fType !== "ALL" && tx.type !== fType) continue;
+          if (fQuery) {
+            var blob = (tx.notes + " " + tx.category + " " + tx.subCategory + " " + tx.account + " " + tx.date).toLowerCase();
+            if (blob.indexOf(fQuery) === -1) continue;
+          }
+          filtered.push(tx);
+        }
+
+        if (countPill) countPill.textContent = String(filtered.length);
+
+        if (!filtered.length) {
+          container.innerHTML = '<div class="item-card"><div class="item-meta">-</div></div>';
+          return;
+        }
+
+        var html = "";
+        for (var j = 0; j < filtered.length; j++) {
+          var item = filtered[j];
+          var typeBadge = item.type === "Pemasukan" ? "badge-ok" : (item.type === "Transfer" ? "badge-info" : "badge-warn");
+
+          html +=
+            '<div class="item-card">' +
+              '<div class="item-top">' +
+                '<div style="min-width:0;">' +
+                  '<div class="item-title">' + escHtml(item.notes || item.category) + '</div>' +
+                  '<div class="item-meta" style="margin-top:3px;">' +
+                    '<span class="badge ' + ownerBadgeClass(item.owner) + '">' + escHtml(item.owner) + '</span> ' +
+                    escHtml(item.date) + ' • ' + escHtml(item.category) + ' (' + escHtml(item.subCategory) + ')' +
+                  '</div>' +
+                  '<div class="item-meta">' + escHtml(item.account) + (item.targetAccount ? ' → ' + escHtml(item.targetAccount) : '') + '</div>' +
+                '</div>' +
+                '<div style="text-align:right; flex-shrink:0;">' +
+                  '<div class="item-title tabular">' + formatRp(item.amount) + '</div>' +
+                  '<span class="badge ' + typeBadge + '">' + escHtml(item.type) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="edit-tx" data-id="' + escHtml(item.id) + '">Edit</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-action="delete-tx" data-id="' + escHtml(item.id) + '">Delete</button>' +
+              '</div>' +
+            '</div>';
+        }
+        container.innerHTML = html;
+      }
+
+      function renderRekeningView() {
+        var ledger = computeAccountBalances();
+        var accKeys = Object.keys(ledger);
+        var accListEl = document.getElementById("accountCardsList");
+        if (!accListEl) return;
+
+        var aHtml = "";
+        for (var i = 0; i < accKeys.length; i++) {
+          var r = ledger[accKeys[i]];
+          var isAligned = r.diff === 0;
+          aHtml +=
+            '<div class="item-card">' +
+              '<div class="item-top">' +
+                '<div>' +
+                  '<div class="item-title">' + escHtml(r.name) + '</div>' +
+                  '<div class="item-meta tabular">' + formatRp(r.opening) + ' • +' + formatRp(r.inflow) + ' • -' + formatRp(r.outflow) + '</div>' +
+                  '<div class="item-meta tabular"><strong>' + formatRp(r.ending) + '</strong> • ' + formatRp(r.actual) + ' • <strong>' + formatSignedRp(r.diff) + '</strong></div>' +
+                '</div>' +
+                '<span class="badge ' + (isAligned ? "badge-ok" : "badge-warn") + '">' + (isAligned ? "OK" : formatSignedRp(r.diff)) + '</span>' +
+              '</div>' +
+              '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">' +
+                '<input type="text" inputmode="numeric" id="actBalInp-' + i + '" value="' + formatDots(r.actual) + '" style="flex:1; min-width:150px;" />' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="reconcile-account" data-acc="' + escHtml(r.name) + '" data-input="actBalInp-' + i + '">' + escHtml(app.currency || "IDR") + '</button>' +
+              '</div>' +
+            '</div>';
+        }
+        accListEl.innerHTML = aHtml;
+      }
+
+      function renderPortofolioView() {
+        var totalsByOwner = {
+          "Suami": { mkt: 0, cap: 0, count: 0 },
+          "Istri": { mkt: 0, cap: 0, count: 0 },
+          "Bersama": { mkt: 0, cap: 0, count: 0 }
+        };
+
+        var totalInv = 0;
+        var invRows = [];
+        for (var k = 0; k < app.state.investments.length; k++) {
+          var inv = app.state.investments[k];
+          var ownerKey = inv.owner === "Istri" || inv.owner === "Bersama" ? inv.owner : "Suami";
+          var units = toFloat(inv.units);
+          var price = toMoney(inv.price);
+          var cap = toMoney(inv.capital);
+          var mkt = Math.round(units * price);
+          totalInv += mkt;
+
+          totalsByOwner[ownerKey].mkt += mkt;
+          totalsByOwner[ownerKey].cap += cap;
+          totalsByOwner[ownerKey].count += 1;
+
+          invRows.push({
+            raw: inv,
+            owner: ownerKey,
+            instrument: inv.instrument || "Lainnya",
+            platform: inv.platform || "Bank/Lainnya",
+            units: units,
+            price: price,
+            cap: cap,
+            mkt: mkt
+          });
+        }
+
+        var invPill = document.getElementById("invTotalPill");
+        if (invPill) invPill.textContent = formatRp(totalInv);
+
+        var summaryEl = document.getElementById("portfolioOwnershipSummary");
+        if (summaryEl) {
+          var ownerOrder = ["Suami", "Istri", "Bersama"];
+          var sumHtml = "";
+          for (var o = 0; o < ownerOrder.length; o++) {
+            var ok = ownerOrder[o];
+            var st = totalsByOwner[ok];
+            var g = st.mkt - st.cap;
+            sumHtml +=
+              '<div class="item-card" style="margin-top:0;">' +
+                '<div class="item-top">' +
+                  '<span class="badge ' + ownerBadgeClass(ok) + '">' + escHtml(ownerDisplayLabel(ok)) + '</span>' +
+                  '<span class="item-meta">' + st.count + '</span>' +
+                '</div>' +
+                '<div class="item-title tabular">' + formatRp(st.mkt) + '</div>' +
+                '<div class="item-meta tabular">' + formatRp(st.cap) + ' • <strong>' + formatSignedRp(g) + '</strong></div>' +
+              '</div>';
+          }
+          summaryEl.innerHTML = sumHtml;
+        }
+
+        var activeFilter = app.state.portfolioFilter || "ALL";
+        var pills = document.querySelectorAll("[data-owner-filter]");
+        for (var p = 0; p < pills.length; p++) {
+          pills[p].classList.toggle("active", pills[p].getAttribute("data-owner-filter") === activeFilter);
+        }
+
+        var visibleRows = invRows.filter(function (item) {
+          return activeFilter === "ALL" || item.owner === activeFilter;
+        });
+
+        var invListEl = document.getElementById("investmentList");
+        if (!invListEl) return;
+
+        if (!visibleRows.length) {
+          invListEl.innerHTML = '<div class="item-card"><div class="item-meta">-</div></div>';
+          return;
+        }
+
+        var pHtml = "";
+        for (var m = 0; m < visibleRows.length; m++) {
+          var row = visibleRows[m];
+          var gain = row.mkt - row.cap;
+          var roi = row.cap > 0 ? ((gain / row.cap) * 100).toFixed(2) : "0.00";
+          var gainBadge = gain >= 0 ? "badge-ok" : "badge-danger";
+
+          pHtml +=
+            '<div class="item-card">' +
+              '<div class="item-top">' +
+                '<div>' +
+                  '<span class="badge ' + ownerBadgeClass(row.owner) + '">' + escHtml(ownerDisplayLabel(row.owner)) + '</span> ' +
+                  '<span class="item-title">' + escHtml(row.raw.name) + '</span>' +
+                '</div>' +
+                '<div class="item-title tabular">' + formatRp(row.mkt) + '</div>' +
+              '</div>' +
+              '<div class="attr-grid">' +
+                '<div class="attr-box"><div class="attr-lbl">Owner</div><div class="attr-val">' + escHtml(row.owner) + '</div></div>' +
+                '<div class="attr-box"><div class="attr-lbl">Instrument</div><div class="attr-val">' + escHtml(row.instrument) + '</div></div>' +
+                '<div class="attr-box"><div class="attr-lbl">Platform</div><div class="attr-val">' + escHtml(row.platform) + '</div></div>' +
+              '</div>' +
+              '<div class="item-meta tabular">' + escHtml(row.units) + ' • ' + formatRp(row.price) + ' • ' + formatRp(row.cap) + '</div>' +
+              '<div class="item-top" style="align-items:center;">' +
+                '<span class="badge ' + gainBadge + ' tabular">' + formatSignedRp(gain) + ' (' + (gain >= 0 ? "+" : "") + roi + '%)</span>' +
+                '<div style="display:flex; gap:6px;">' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-action="edit-inv" data-id="' + escHtml(row.raw.id) + '">Edit</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" data-action="delete-inv" data-id="' + escHtml(row.raw.id) + '">Delete</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+        invListEl.innerHTML = pHtml;
+      }
+
+      function renderSinkingView() {
+        var sfListEl = document.getElementById("sinkingList");
+        var pill = document.getElementById("sfTotalPill");
+        var totalSaved = 0;
+        for (var i = 0; i < app.state.sinkingFunds.length; i++) {
+          totalSaved += toMoney(app.state.sinkingFunds[i].saved);
+        }
+        if (pill) pill.textContent = formatRp(totalSaved);
+        if (!sfListEl) return;
+
+        if (!app.state.sinkingFunds.length) {
+          sfListEl.innerHTML = '<div class="item-card"><div class="item-meta">-</div></div>';
+          return;
+        }
+
+        var sHtml = "";
+        for (var s = 0; s < app.state.sinkingFunds.length; s++) {
+          var sf = app.state.sinkingFunds[s];
+          var saved = toMoney(sf.saved);
+          var target = Math.max(1, toMoney(sf.target));
+          var pct = Math.min(100, Math.round((saved / target) * 100));
+          sHtml +=
+            '<div class="item-card">' +
+              '<div class="item-top"><div class="item-title">' + escHtml(sf.title) + '</div><span class="badge badge-ok">' + pct + '%</span></div>' +
+              '<div class="item-meta tabular"><strong>' + formatRp(saved) + '</strong> / ' + formatRp(target) + '</div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+              '<div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="topup-sf" data-id="' + escHtml(sf.id) + '">+' + formatRp(250000) + '</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-action="delete-sf" data-id="' + escHtml(sf.id) + '">Delete</button>' +
+              '</div>' +
+            '</div>';
+        }
+        sfListEl.innerHTML = sHtml;
+      }
+
+      function renderHutangView() {
+        var debtListEl = document.getElementById("debtList");
+        var pill = document.getElementById("debtTotalPill");
+        var totalDebt = 0;
+        for (var i = 0; i < app.state.debts.length; i++) {
+          totalDebt += toMoney(app.state.debts[i].amount);
+        }
+        if (pill) pill.textContent = formatRp(totalDebt);
+        if (!debtListEl) return;
+
+        if (!app.state.debts.length) {
+          debtListEl.innerHTML = '<div class="item-card"><div class="item-meta">-</div></div>';
+          return;
+        }
+
+        var dHtml = "";
+        for (var d = 0; d < app.state.debts.length; d++) {
+          var db = app.state.debts[d];
+          dHtml +=
+            '<div class="item-card">' +
+              '<div class="item-top">' +
+                '<div><div class="item-title">' + escHtml(db.party) + '</div><span class="badge ' + (db.kind === "Piutang" ? "badge-ok" : "badge-warn") + '">' + escHtml(db.kind) + '</span></div>' +
+                '<div class="item-title tabular">' + formatRp(db.amount) + '</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:8px; justify-content:flex-end;">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="settle-debt" data-id="' + escHtml(db.id) + '">-' + formatRp(200000) + '</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-action="delete-debt" data-id="' + escHtml(db.id) + '">Delete</button>' +
+              '</div>' +
+            '</div>';
+        }
+        debtListEl.innerHTML = dHtml;
+      }
+
+      function renderSettings() {
+        applyLocalization();
+
+        var keyInp = document.getElementById("customGeminiKeyInput");
+        if (keyInp && document.activeElement !== keyInp) {
+          keyInp.value = app.customGeminiKey || "";
+        }
+        var keyBadge = document.getElementById("geminiKeyStatusBadge");
+        if (keyBadge) {
+          keyBadge.textContent = app.customGeminiKey ? "Custom Key" : "AI Ready";
+        }
+
+        var catSel = document.getElementById("targetCategorySelect");
+        var expCats = Object.keys(app.state.taxonomy["Pengeluaran"] || DEFAULT_TAXONOMY["Pengeluaran"]);
+        if (catSel) {
+          var cHtml = "";
+          for (var i = 0; i < expCats.length; i++) {
+            cHtml += '<option value="' + escHtml(expCats[i]) + '">' + escHtml(expCats[i]) + "</option>";
+          }
+          catSel.innerHTML = cHtml;
+        }
+
+        var budgetList = document.getElementById("masterBudgetInputs");
+        if (budgetList) {
+          var bKeys = Object.keys(app.state.budgets);
+          var bHtml = "";
+          for (var j = 0; j < bKeys.length; j++) {
+            var cat = bKeys[j];
+            bHtml +=
+              '<div class="item-card">' +
+                '<label for="budgetField-' + j + '" class="item-title">' + escHtml(cat) + ' (IDR)</label>' +
+                '<input type="text" inputmode="numeric" id="budgetField-' + j + '" data-budget-cat="' + escHtml(cat) + '" value="' + formatDots(app.state.budgets[cat]) + '" />' +
+              '</div>';
+          }
+          budgetList.innerHTML = bHtml;
+        }
+
+        var hookInp = document.getElementById("webhookInput");
+        if (hookInp && document.activeElement !== hookInp) {
+          hookInp.value = app.webhookUrl || "";
+        }
+
+        var qLbl = document.getElementById("queueCountLbl");
+        if (qLbl) qLbl.textContent = String((app.state.syncQueue && app.state.syncQueue.length) || 0);
+
+        var envNote = document.getElementById("envGuideNote");
+        if (envNote) {
+          var proto = window.location ? window.location.protocol : "";
+          var isHttps = proto === "https:" || (window.location && window.location.hostname === "localhost");
+          envNote.textContent = isHttps ? "HTTPS" : "Preview";
+        }
+      }
+
+      function renderAll() {
+        try { applyLocalization(); } catch (_) {}
+        try { renderDashboard(); } catch (_) {}
+        try { renderJournalHistory(); } catch (_) {}
+        try { renderRekeningView(); } catch (_) {}
+        try { renderPortofolioView(); } catch (_) {}
+        try { renderSinkingView(); } catch (_) {}
+        try { renderHutangView(); } catch (_) {}
+        try { renderSettings(); } catch (_) {}
+      }
+
+      /* =====================================================================
+         8. EXPORT, IMPORT & QUEUE SYNC
+         ===================================================================== */
+      function downloadBlob(filename, content, mimeType) {
+        try {
+          var blob = new Blob([content], { type: mimeType });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          showToast("OK", "ok");
+        } catch (_) {
+          showToast("!", "warn");
+        }
+      }
+
+      function exportCsv() {
+        var rows = [
+          ["Tanggal", "Bulan", "Pemilik", "Jenis Transaksi", "Kategori", "Sub-Kategori", "Sumber Akun", "Akun Tujuan", "Nominal_IDR", "Catatan"]
+        ];
+        for (var i = 0; i < app.state.transactions.length; i++) {
+          var t = app.state.transactions[i];
+          rows.push([
+            t.date,
+            t.month,
+            t.owner,
+            t.type,
+            t.category,
+            t.subCategory,
+            t.account,
+            t.targetAccount || "",
+            t.amount,
+            t.notes || ""
+          ]);
+        }
+        var csv = rows
+          .map(function (r) {
+            return r
+              .map(function (cell) {
+                return '"' + String(cell).replace(/"/g, '""') + '"';
+              })
+              .join(",");
+          })
+          .join("\n");
+        downloadBlob("Jurnal_Budgeting_" + (app.state.period || START_PERIOD) + ".csv", csv, "text/csv;charset=utf-8;");
+      }
+
+      function exportJson() {
+        downloadBlob(
+          "Jurnal_Budgeting_Backup_" + (app.state.period || START_PERIOD) + ".json",
+          JSON.stringify(app.state, null, 2),
+          "application/json"
+        );
+      }
+
+      function flushQueue() {
+        var q = app.state.syncQueue || [];
+        if (!q.length) {
+          showToast("0", "ok");
+          return;
+        }
+        if (!app.webhookUrl) {
+          showToast("!", "warn");
+          return;
+        }
+        var pending = q.slice();
+        app.state.syncQueue = [];
+        saveApp();
+        renderSettings();
+
+        for (var i = 0; i < pending.length; i++) {
+          fetch(app.webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(pending[i])
+          }).catch(function () {});
+        }
+        showToast("OK", "ok");
+      }
+
+      /* =====================================================================
+         9. CENTRALIZED EVENT DELEGATION
+         ===================================================================== */
+      function setupEventDelegation() {
+        document.addEventListener("click", function (ev) {
+          var target = ev.target;
+          if (!target || typeof target.closest !== "function") return;
+
+          var navBtn = target.closest("[data-nav]");
+          if (navBtn) {
+            switchView(navBtn.getAttribute("data-nav"));
+            return;
+          }
+
+          var pFilterBtn = target.closest("[data-owner-filter]");
+          if (pFilterBtn) {
+            app.state.portfolioFilter = pFilterBtn.getAttribute("data-owner-filter") || "ALL";
+            saveApp();
+            renderPortofolioView();
+            return;
+          }
+
+          var actBtn = target.closest("[data-action]");
+          if (!actBtn) return;
+          var action = actBtn.getAttribute("data-action");
+
+          if (action === "toggle-theme") {
+            toggleTheme();
+          } else if (action === "apply-currency-rate") {
+            var code = app.currency || "IDR";
+            var rateVal = toFloat((document.getElementById("currencyRateInput") || {}).value);
+            if (code === "IDR") {
+              app.idrRates.IDR = 1;
+              showToast("IDR = 1", "ok");
+            } else if (rateVal > 0) {
+              app.idrRates[code] = rateVal;
+              saveApp();
+              renderAll();
+              showToast(code + " = " + rateVal + " IDR", "ok");
+            } else {
+              showToast("!", "err");
+            }
+          } else if (action === "reset-currency-rate") {
+            var curCode = app.currency || "IDR";
+            app.idrRates[curCode] = DEFAULT_IDR_RATES[curCode] || 1;
+            saveApp();
+            renderAll();
+            showToast(curCode + " = " + app.idrRates[curCode] + " IDR", "ok");
+          } else if (action === "close-toast") {
+            var tb = document.getElementById("toastBar");
+            if (tb) tb.classList.add("hidden");
+          } else if (action === "open-ai-tab") {
+            switchView("ai");
+          } else if (action === "set-owner") {
+            setOwner(actBtn.getAttribute("data-owner") || "Suami");
+          } else if (action === "reset-tx-form") {
+            resetTxForm();
+            showToast("OK", "ok");
+          } else if (action === "run-sample") {
+            runSampleDoc(actBtn.getAttribute("data-sample"));
+          } else if (action === "apply-ai-to-target") {
+            transferAiToFormAndSwitch(true);
+          } else if (action === "save-ai-direct") {
+            saveAiDirectToTarget();
+          } else if (action === "reanalyze-image") {
+            if (app.lastImageBase64) {
+              analyzeDocumentWithGemini(app.lastImageBase64, app.lastImageMime, "dokumen.jpg");
+            } else {
+              showToast("!", "warn");
+            }
+          } else if (action === "clear-receipt") {
+            app.lastImageBase64 = "";
+            app.lastImageDataUrl = "";
+            var fInp = document.getElementById("receiptFileInput");
+            if (fInp) fInp.value = "";
+            var resCard = document.getElementById("aiResultCard");
+            if (resCard) resCard.classList.add("hidden");
+            var edPanel = document.getElementById("aiEditablePanel");
+            if (edPanel) edPanel.classList.add("hidden");
+            updateAiStatus("<strong>AI:</strong> -", "");
+          } else if (action === "edit-tx") {
+            var editId = actBtn.getAttribute("data-id");
+            for (var i = 0; i < app.state.transactions.length; i++) {
+              if (app.state.transactions[i].id === editId) {
+                var tx = app.state.transactions[i];
+                switchView("jurnal");
+                document.getElementById("txEditId").value = tx.id;
+                document.getElementById("txFormHeading").textContent = "Edit Transaksi Jurnal";
+                document.getElementById("txEditingPill").classList.remove("hidden");
+                document.getElementById("txSaveBtn").textContent = "💾 Perbarui Transaksi";
+
+                document.getElementById("txDate").value = tx.date;
+                syncMonthInput();
+                setOwner(tx.owner);
+
+                var validType = app.state.taxonomy[tx.type] ? tx.type : "Pengeluaran";
+                document.getElementById("txType").value = validType;
+                populateCategorySelects(tx.category, tx.subCategory);
+                populateAccountSelects(tx.account, tx.targetAccount);
+
+                document.getElementById("txAmount").value = formatDots(tx.amount);
+                document.getElementById("txNotes").value = tx.notes || "";
+                showToast("Edit", "warn");
+                break;
+              }
+            }
+          } else if (action === "delete-tx") {
+            var delId = actBtn.getAttribute("data-id");
+            app.state.transactions = app.state.transactions.filter(function (x) {
+              return x.id !== delId;
+            });
+            saveApp();
+            renderAll();
+            showToast("OK", "ok");
+          } else if (action === "reconcile-account") {
+            var accName = actBtn.getAttribute("data-acc");
+            var inpId = actBtn.getAttribute("data-input");
+            var actVal = toMoney((document.getElementById(inpId) || {}).value);
+            var ledger = computeAccountBalances();
+            var row = ledger[accName];
+            if (row) {
+              var diff = actVal - row.ending;
+              app.state.openingBalances[accName] = Math.max(0, toMoney(app.state.openingBalances[accName]) + diff);
+              app.state.actualBalances[accName] = actVal;
+              saveApp();
+              renderAll();
+              showToast("OK", "ok");
+            }
+          } else if (action === "edit-inv") {
+            var invId = actBtn.getAttribute("data-id");
+            for (var k = 0; k < app.state.investments.length; k++) {
+              if (app.state.investments[k].id === invId) {
+                var iv = app.state.investments[k];
+                document.getElementById("invEditId").value = iv.id;
+                document.getElementById("invOwner").value = iv.owner || "Suami";
+                document.getElementById("invInstrument").value = iv.instrument || "Saham";
+                document.getElementById("invPlatform").value = iv.platform || "Bibit";
+                document.getElementById("invName").value = iv.name;
+                document.getElementById("invUnits").value = String(iv.units);
+                document.getElementById("invPrice").value = formatDots(iv.price);
+                document.getElementById("invCapital").value = formatDots(iv.capital);
+                document.getElementById("invFormHeading").textContent = "Edit Posisi Investasi";
+                document.getElementById("invEditingBadge").classList.remove("hidden");
+                document.getElementById("invSaveBtn").textContent = "💾 Perbarui Investasi";
+                showToast("Edit", "warn");
+                break;
+              }
+            }
+          } else if (action === "reset-inv-form") {
+            resetInvestmentForm();
+          } else if (action === "delete-inv") {
+            var dInv = actBtn.getAttribute("data-id");
+            app.state.investments = app.state.investments.filter(function (x) {
+              return x.id !== dInv;
+            });
+            saveApp();
+            renderAll();
+            showToast("OK", "ok");
+          } else if (action === "topup-sf") {
+            var sfId = actBtn.getAttribute("data-id");
+            for (var s = 0; s < app.state.sinkingFunds.length; s++) {
+              if (app.state.sinkingFunds[s].id === sfId) {
+                app.state.sinkingFunds[s].saved = toMoney(app.state.sinkingFunds[s].saved) + 250000;
+              }
+            }
+            saveApp();
+            renderAll();
+            showToast("OK", "ok");
+          } else if (action === "delete-sf") {
+            var dSf = actBtn.getAttribute("data-id");
+            app.state.sinkingFunds = app.state.sinkingFunds.filter(function (x) {
+              return x.id !== dSf;
+            });
+            saveApp();
+            renderAll();
+            showToast("OK", "ok");
+          } else if (action === "settle-debt") {
+            var debtId = actBtn.getAttribute("data-id");
+            app.state.debts = app.state.debts
+              .map(function (db) {
+                if (db.id === debtId) {
+                  return Object.assign({}, db, { amount: Math.max(0, toMoney(db.amount) - 200000) });
+                }
+                return db;
+              })
+              .filter(function (db) {
+                return toMoney(db.amount) > 0;
+              });
+            saveApp();
+            renderAll();
+            showToast("OK", "ok");
+          } else if (action === "delete-debt") {
+            var dDebt = actBtn.getAttribute("data-id");
+            app.state.debts = app.state.debts.filter(function (x) {
+              return x.id !== dDebt;
+            });
+            saveApp();
+            renderAll();
+            showToast("OK", "ok");
+          } else if (action === "save-gemini-key") {
+            var keyVal = ((document.getElementById("customGeminiKeyInput") || {}).value || "").trim();
+            app.customGeminiKey = keyVal;
+            saveApp();
+            renderSettings();
+            showToast("OK", "ok");
+          } else if (action === "clear-gemini-key") {
+            app.customGeminiKey = "";
+            saveApp();
+            renderSettings();
+            showToast("OK", "ok");
+          } else if (action === "add-account") {
+            var accInp = document.getElementById("newAccountInput");
+            var newAcc = accInp ? accInp.value.trim() : "";
+            if (!newAcc) {
+              showToast("!", "err");
+              return;
+            }
+            if (app.state.accounts.indexOf(newAcc) === -1) {
+              app.state.accounts.push(newAcc);
+              app.state.openingBalances[newAcc] = 0;
+              app.state.actualBalances[newAcc] = 0;
+              saveApp();
+              populateAccountSelects();
+              renderAll();
+              showToast("OK", "ok");
+            }
+            if (accInp) accInp.value = "";
+          } else if (action === "add-subcategory") {
+            var tCat = (document.getElementById("targetCategorySelect") || {}).value || "Kebutuhan Dapur & Makan";
+            var subInp = document.getElementById("newSubCategoryInput");
+            var newSub = subInp ? subInp.value.trim() : "";
+            if (!newSub) {
+              showToast("!", "err");
+              return;
+            }
+            if (!app.state.taxonomy["Pengeluaran"][tCat]) {
+              app.state.taxonomy["Pengeluaran"][tCat] = [];
+            }
+            if (app.state.taxonomy["Pengeluaran"][tCat].indexOf(newSub) === -1) {
+              app.state.taxonomy["Pengeluaran"][tCat].push(newSub);
+              saveApp();
+              populateCategorySelects();
+              renderAll();
+              showToast("OK", "ok");
+            }
+            if (subInp) subInp.value = "";
+          } else if (action === "save-budgets") {
+            var bFields = document.querySelectorAll("[data-budget-cat]");
+            for (var b = 0; b < bFields.length; b++) {
+              var catName = bFields[b].getAttribute("data-budget-cat");
+              if (catName) app.state.budgets[catName] = toMoney(bFields[b].value);
+            }
+            saveApp();
+            renderAll();
+            showToast("OK", "ok");
+          } else if (action === "export-csv") {
+            exportCsv();
+          } else if (action === "export-json") {
+            exportJson();
+          } else if (action === "trigger-import") {
+            var impInp = document.getElementById("importJsonInput");
+            if (impInp) impInp.click();
+          } else if (action === "reset-all-data") {
+            app.state = createDefaultState();
+            memoryStore = {};
+            try {
+              if (window.localStorage) window.localStorage.clear();
+            } catch (_) {}
+            saveApp();
+            resetTxForm();
+            resetInvestmentForm();
+            renderAll();
+            showToast("OK", "ok");
+          } else if (action === "save-webhook") {
+            var hookVal = ((document.getElementById("webhookInput") || {}).value || "").trim();
+            if (hookVal && hookVal.indexOf("https://") !== 0) {
+              showToast("!", "err");
+              return;
+            }
+            app.webhookUrl = hookVal;
+            saveApp();
+            showToast("OK", "ok");
+          } else if (action === "copy-url") {
+            var urlText = ((document.getElementById("webhookInput") || {}).value || app.webhookUrl || "").trim();
+            if (!urlText) {
+              showToast("!", "warn");
+              return;
+            }
+            var copied = false;
+            try {
+              var ta = document.createElement("textarea");
+              ta.value = urlText;
+              document.body.appendChild(ta);
+              ta.select();
+              copied = document.execCommand("copy");
+              document.body.removeChild(ta);
+            } catch (_) {}
+            showToast(copied ? "OK" : "!", copied ? "ok" : "warn");
+          } else if (action === "send-queue") {
+            flushQueue();
+          }
+        });
+
+        document.addEventListener("change", function (ev) {
+          var el = ev.target;
+          if (!el) return;
+
+          if (el.id === "appLanguageSelect") {
+            if (Object.prototype.hasOwnProperty.call(I18N, el.value)) {
+              app.lang = el.value;
+              saveApp();
+              renderAll();
+              showToast(app.lang.toUpperCase(), "ok");
+            }
+          } else if (el.id === "appCurrencySelect") {
+            if (Object.prototype.hasOwnProperty.call(CURRENCY_META, el.value)) {
+              app.currency = el.value;
+              if (!app.idrRates[app.currency]) {
+                app.idrRates[app.currency] = DEFAULT_IDR_RATES[app.currency] || 1;
+              }
+              saveApp();
+              renderAll();
+              showToast(app.currency, "ok");
+            }
+          } else if (el.id === "periodSelector") {
+            app.state.period = el.value;
+            saveApp();
+            renderAll();
+          } else if (el.id === "txDate") {
+            syncMonthInput();
+          } else if (el.id === "txType") {
+            populateCategorySelects();
+          } else if (el.id === "txCategory") {
+            populateCategorySelects(el.value, "");
+          } else if (el.id === "aiTargetModule") {
+            setAiTargetModule(el.value);
+          } else if (el.id === "aiTxType") {
+            populateAiCategorySelects(el.value, "", "");
+          } else if (el.id === "aiTxCategory") {
+            populateAiCategorySelects(document.getElementById("aiTxType").value, el.value, "");
+          } else if (el.id === "receiptFileInput" && el.files && el.files[0]) {
+            compressAndScanFile(el.files[0]);
+          } else if (el.id === "importJsonInput" && el.files && el.files[0]) {
+            var file = el.files[0];
+            var reader = new FileReader();
+            reader.onload = function (loadEv) {
+              try {
+                var parsed = JSON.parse(String(loadEv.target.result || ""));
+                if (parsed && Array.isArray(parsed.transactions)) {
+                  app.state = Object.assign({}, createDefaultState(), parsed);
+                  saveApp();
+                  resetTxForm();
+                  resetInvestmentForm();
+                  renderAll();
+                  showToast("OK", "ok");
+                } else {
+                  showToast("!", "err");
+                }
+              } catch (_) {
+                showToast("!", "err");
+              }
+            };
+            reader.readAsText(file);
+            el.value = "";
+          } else if (el.matches && el.matches("[data-control='tx-filter']")) {
+            renderJournalHistory();
+          }
+        });
+
+        document.addEventListener("input", function (ev) {
+          var el = ev.target;
+          if (!el) return;
+          if (el.matches && el.matches("[data-control='tx-search']")) {
+            renderJournalHistory();
+          } else if (
+            el.id === "txAmount" ||
+            el.id === "aiTxAmount" ||
+            el.id === "invPrice" ||
+            el.id === "aiInvPrice" ||
+            el.id === "invCapital" ||
+            el.id === "aiInvCapital" ||
+            el.id === "sfTarget" ||
+            el.id === "sfSaved" ||
+            el.id === "debtAmount"
+          ) {
+            var digits = String(el.value || "").replace(/\D/g, "");
+            el.value = digits ? formatDots(parseInt(digits, 10)) : "";
+          }
+        });
+
+        document.addEventListener("submit", function (ev) {
+          var form = ev.target;
+          if (!form || !form.id) return;
+
+          if (form.id === "txForm") {
+            ev.preventDefault();
+            var editId = ((document.getElementById("txEditId") || {}).value || "").trim();
+            var dateVal = ((document.getElementById("txDate") || {}).value || "").trim() || START_DATE;
+            var monthVal = dateVal.slice(0, 7);
+            var ownerVal = ((document.getElementById("txOwner") || {}).value || "Suami").trim();
+            var typeVal = ((document.getElementById("txType") || {}).value || "Pengeluaran").trim();
+            var catVal = ((document.getElementById("txCategory") || {}).value || "").trim();
+            var subVal = ((document.getElementById("txSubCategory") || {}).value || "").trim();
+            var accVal = ((document.getElementById("txAccount") || {}).value || app.state.accounts[0]).trim();
+            var dstVal =
+              typeVal === "Transfer" ? ((document.getElementById("txTargetAccount") || {}).value || "").trim() : "";
+            var amtVal = toMoney((document.getElementById("txAmount") || {}).value);
+            var notesVal = ((document.getElementById("txNotes") || {}).value || "").trim();
+
+            if (amtVal <= 0) {
+              showToast("!", "err");
+              return;
+            }
+            if (typeVal === "Transfer" && accVal === dstVal) {
+              showToast("!", "err");
+              return;
+            }
+
+            var record = {
+              id: editId || "tx-" + Date.now(),
+              date: dateVal,
+              month: monthVal,
+              owner: ownerVal,
+              type: typeVal,
+              category: catVal,
+              subCategory: subVal,
+              account: accVal,
+              targetAccount: dstVal,
+              amount: amtVal,
+              notes: notesVal || catVal + " - " + subVal
+            };
+
+            if (editId) {
+              app.state.transactions = app.state.transactions.map(function (item) {
+                return item.id === editId ? record : item;
+              });
+              showToast("OK", "ok");
+            } else {
+              app.state.transactions.unshift(record);
+              if (app.webhookUrl && window.fetch) {
+                fetch(app.webhookUrl, {
+                  method: "POST",
+                  mode: "no-cors",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(record)
+                }).catch(function () {});
+              } else {
+                app.state.syncQueue.push(record);
+              }
+              showToast("OK", "ok");
+            }
+
+            app.state.period = monthVal;
+            saveApp();
+            resetTxForm();
+            renderAll();
+          } else if (form.id === "investmentForm") {
+            ev.preventDefault();
+            var invEditId = ((document.getElementById("invEditId") || {}).value || "").trim();
+            var owner = ((document.getElementById("invOwner") || {}).value || "Suami").trim();
+            var instrument = ((document.getElementById("invInstrument") || {}).value || "Saham").trim();
+            var platform = ((document.getElementById("invPlatform") || {}).value || "Bibit").trim();
+            var name = ((document.getElementById("invName") || {}).value || "").trim();
+            var units = toFloat((document.getElementById("invUnits") || {}).value);
+            var price = toMoney((document.getElementById("invPrice") || {}).value);
+            var capital = toMoney((document.getElementById("invCapital") || {}).value);
+
+            if (!name || units <= 0 || price <= 0) {
+              showToast("!", "err");
+              return;
+            }
+
+            var invRecord = {
+              id: invEditId || "inv-" + Date.now(),
+              owner: owner,
+              instrument: instrument,
+              platform: platform,
+              name: name,
+              units: units,
+              price: price,
+              capital: capital > 0 ? capital : Math.round(units * price)
+            };
+
+            if (invEditId) {
+              app.state.investments = app.state.investments.map(function (x) {
+                return x.id === invEditId ? invRecord : x;
+              });
+              showToast("OK", "ok");
+            } else {
+              app.state.investments.push(invRecord);
+              showToast("OK", "ok");
+            }
+
+            saveApp();
+            resetInvestmentForm();
+            renderAll();
+          } else if (form.id === "sinkingForm") {
+            ev.preventDefault();
+            var title = ((document.getElementById("sfTitle") || {}).value || "").trim();
+            var target = toMoney((document.getElementById("sfTarget") || {}).value);
+            var saved = toMoney((document.getElementById("sfSaved") || {}).value);
+            if (!title || target <= 0) {
+              showToast("!", "err");
+              return;
+            }
+            app.state.sinkingFunds.push({
+              id: "sf-" + Date.now(),
+              title: title,
+              target: target,
+              saved: saved
+            });
+            saveApp();
+            form.reset();
+            renderAll();
+            showToast("OK", "ok");
+          } else if (form.id === "debtForm") {
+            ev.preventDefault();
+            var kind = ((document.getElementById("debtKind") || {}).value || "Hutang").trim();
+            var party = ((document.getElementById("debtParty") || {}).value || "").trim();
+            var amount = toMoney((document.getElementById("debtAmount") || {}).value);
+            if (!party || amount <= 0) {
+              showToast("!", "err");
+              return;
+            }
+            app.state.debts.push({
+              id: "debt-" + Date.now(),
+              kind: kind,
+              party: party,
+              amount: amount
+            });
+            saveApp();
+            form.reset();
+            renderAll();
+            showToast("OK", "ok");
+          }
+        });
+      }
+
+      /* =====================================================================
+         10. INITIALIZE APPLICATION SAFELY
+         ===================================================================== */
+      function boot() {
+        loadApp();
+        applyTheme();
+        applyLocalization();
+        setupEventDelegation();
+        resetTxForm();
+        resetInvestmentForm();
+        populateAiCategorySelects("Pengeluaran", "", "");
+        populateAiAccountSelect("");
+        setAiTargetModule("jurnal");
+        switchView(app.state.activeView || "dashboard");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
